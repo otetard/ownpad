@@ -36,7 +36,7 @@ OC.L10N.register(
     "Etherpad cookie domain" : "Etherpad Cookie-Domain",
     "Enable Ethercalc" : "Ethercalc aktivieren",
     "Ethercalc Host" : "Ethercalc-Host",
-    "Created new Etherpad document “{name}”" : "Neues Etherpad-Dokument \"name\" erstellt",
+    "Created new Etherpad document “{name}”" : "Neues Etherpad-Dokument \"{name}\" erstellt",
     "Error: {error}" : "Fehler: {error}",
     "Pad" : "Pad",
     "New pad.pad" : "Neues pad.pad",
