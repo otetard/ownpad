@@ -124,7 +124,7 @@ class OwnpadService {
 		$target = $dir . "/" . $filename;
 
 		if(\OC\Files\Filesystem::file_exists($target)) {
-			throw new OwnpadException($l10n_files->t('The name %s is already used in the folder %s. Please choose a different name.', [$filename, $dir]));
+			throw new OwnpadException($l10n_files->t('The name %1$s is already used in the folder %2$s. Please choose a different name.', [$filename, $dir]));
 		}
 
 		$content = sprintf("[InternetShortcut]\nURL=%s", $url);
