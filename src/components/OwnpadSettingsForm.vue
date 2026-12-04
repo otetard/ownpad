@@ -30,7 +30,7 @@
 					<NcNoteCard type="info">
 						{{ t('ownpad', 'You need to enable Etherpad API if you want to create “protected” pads, that will only be accessible through Nextcloud.') }}
 						<br>
-						{{ t('ownpad', 'You have to host your Etherpad instance in a subdomain or sibbling domain of the one that is used by Nextcloud (due to cookie isolation).') }}
+						{{ t('ownpad', 'You have to host your Etherpad instance in a subdomain or sibling domain of the one that is used by Nextcloud (due to cookie isolation).') }}
 					</NcNoteCard>
 
 					<NcCheckboxRadioSwitch type="switch"
