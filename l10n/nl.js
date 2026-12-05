@@ -6,7 +6,6 @@ OC.L10N.register(
     "Incorrect padname." : "Onjuiste padnaam.",
     "Invalid name, '\\', '/', '<', '>', ':', '\"', '|', '?' and '*' are not allowed." : "Onjuiste naam; '\\', '/', '<', '>', ':', '\"', '|', '?' en '*' zijn niet toegestaan.",
     "The target folder has been moved or deleted." : "De doelmap is verplaatst of verwijderd.",
-    "The name %s is already used in the folder %s. Please choose a different name." : "De naam %s is al in gebruik in map %s. Kies een andere naam.",
     "Error when creating the file" : "Fout bij het aanmaken van het bestand",
     "You are not allowed to open this pad." : "Je mag deze pad niet openen.",
     "URL in your Etherpad/Ethercalc document does not match the allowed server" : "De URL in het Etherpad/Ethercalc-document komt niet overeen met de toegestane server.",

@@ -4,7 +4,6 @@
     "Incorrect padname." : "Nume de pad incorect.",
     "Invalid name, '\\', '/', '<', '>', ':', '\"', '|', '?' and '*' are not allowed." : "Nume nevalid; caracterele '\\', '/', '<', '>', ':', '\"', '|', '?' și '*' nu sunt permise.",
     "The target folder has been moved or deleted." : "Dosarul țintă a fost mutat sau șters.",
-    "The name %s is already used in the folder %s. Please choose a different name." : "Numele %s este deja folosit în dosarul %s. Alege un alt nume.",
     "Error when creating the file" : "Eroare la crearea fișierului",
     "You are not allowed to open this pad." : "Nu ai permisiunea de a deschide acest pad.",
     "URL in your Etherpad/Ethercalc document does not match the allowed server" : "URL-ul din documentul tău Etherpad/Ethercalc nu corespunde serverului permis",

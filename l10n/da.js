@@ -6,7 +6,6 @@ OC.L10N.register(
     "Incorrect padname." : "Forkert navn på pad.",
     "Invalid name, '\\', '/', '<', '>', ':', '\"', '|', '?' and '*' are not allowed." : "Ugyldigt navn. '\\', '/', '<', '>', ':', '\"', '|', '?' og '*' er ikke tilladt.",
     "The target folder has been moved or deleted." : "Målmappen er blevet flyttet eller slettet.",
-    "The name %s is already used in the folder %s. Please choose a different name." : "Navnet %s bruges allerede i mappen %s. Vælg et andet navn.",
     "Error when creating the file" : "Fejl ved oprettelse af filen",
     "You are not allowed to open this pad." : "Du har ikke tilladelse til at åbne denne pad.",
     "URL in your Etherpad/Ethercalc document does not match the allowed server" : "URL'en i dit Etherpad/Ethercalc-dokument passer ikke til den tilladte server",

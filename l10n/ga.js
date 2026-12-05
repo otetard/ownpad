@@ -6,7 +6,6 @@ OC.L10N.register(
     "Incorrect padname." : "Padainm mícheart.",
     "Invalid name, '\\', '/', '<', '>', ':', '\"', '|', '?' and '*' are not allowed." : "Ainm neamhbhailí, '\\', '/', '<', '>', ':', '\"', '|', '?' agus ní cheadaítear '*'.",
     "The target folder has been moved or deleted." : "Tá an fillteán sprice ar athraíodh a ionad nó scriosta.",
-    "The name %s is already used in the folder %s. Please choose a different name." : "Tá an t-ainm %s in úsáid san fhillteán %s cheana. Roghnaigh ainm eile le do thoil.",
     "Error when creating the file" : "Earráid agus an comhad á chruthú",
     "You are not allowed to open this pad." : "Níl cead agat an eochaircheap seo a oscailt.",
     "URL in your Etherpad/Ethercalc document does not match the allowed server" : "Ní mheaitseálann an URL i do dhoiciméad Etherpad/Ethercalc leis an bhfreastalaí ceadaithe",

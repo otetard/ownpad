@@ -4,7 +4,6 @@
     "Incorrect padname." : "Nama pad tidak benar.",
     "Invalid name, '\\', '/', '<', '>', ':', '\"', '|', '?' and '*' are not allowed." : "Nama tidak valid, '\\', '/', '<', '>', ':', '\"', '|', '?' dan '*' tidak diizinkan.",
     "The target folder has been moved or deleted." : "Folder tujuan telah dipindahkan atau dihapus.",
-    "The name %s is already used in the folder %s. Please choose a different name." : "Nama %s sudah digunakan di folder %s. Silakan pilih nama lain.",
     "Error when creating the file" : "Kesalahan saat membuat file",
     "You are not allowed to open this pad." : "Anda tidak diizinkan membuka pad ini.",
     "URL in your Etherpad/Ethercalc document does not match the allowed server" : "URL dalam dokumen Etherpad/Ethercalc Anda tidak cocok dengan server yang diizinkan",

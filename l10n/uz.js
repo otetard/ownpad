@@ -6,7 +6,6 @@ OC.L10N.register(
     "Incorrect padname." : "Noto'g'ri taglik nomi.",
     "Invalid name, '\\', '/', '<', '>', ':', '\"', '|', '?' and '*' are not allowed." : "Noto'g'ri nom, '\\', '/', '<', '>', ':', '\"', '|', '?\" va '*' belgilaridan foydalanishga ruxsat berilmaydi.",
     "The target folder has been moved or deleted." : "Maqsadli papka ko'chirildi yoki o'chirildi.",
-    "The name %s is already used in the folder %s. Please choose a different name." : "%s nomi allaqachon %s papkasida ishlatilgan. Iltimos, boshqa nom tanlang.",
     "Error when creating the file" : "Faylni yaratishda xatolik yuz berdi",
     "You are not allowed to open this pad." : "Sizga bu papkani ochishga ruxsat berilmaydi.",
     "URL in your Etherpad/Ethercalc document does not match the allowed server" : "Etherpad/Ethercalc hujjatingizdagi URL ruxsat etilgan serverga mos kelmaydi",

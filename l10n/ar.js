@@ -6,7 +6,6 @@ OC.L10N.register(
     "Incorrect padname." : "اسم الكُرّاس pad غير صحيح",
     "Invalid name, '\\', '/', '<', '>', ':', '\"', '|', '?' and '*' are not allowed." : "اسم غير صحيح , الرموز  '\\', '/', '<', '>', ':', '\"', '|', '?' و \"*\" غير مسموح استخدامها",
     "The target folder has been moved or deleted." : "المجلد المطلوب قد تم نقله او حذفه ",
-    "The name %s is already used in the folder %s. Please choose a different name." : "الاسم %s سبق استخدامه في المجلد %s. رجاءً، إختَر اسماً مختلفاً.",
     "Error when creating the file" : "خطأ في إنشاء الملف",
     "You are not allowed to open this pad." : "غير مسموح لك بفتح هذا الكُرّاس pad.",
     "URL in your Etherpad/Ethercalc document does not match the allowed server" : "عنوان URL في كُرّاسك Etherpad/Ethercalc لا يتطابق مع الخادم المصرح به",

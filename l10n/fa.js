@@ -6,7 +6,6 @@ OC.L10N.register(
     "Incorrect padname." : "نام پد نادرست است",
     "Invalid name, '\\', '/', '<', '>', ':', '\"', '|', '?' and '*' are not allowed." : "نام نامعتبر، کاراکترهای '\\'، '/'، '<'، '>'، ':'، '\"'، '|'، '?' و '*' مجاز نیستند",
     "The target folder has been moved or deleted." : "پوشه مقصد جابه‌جا یا حذف شده است",
-    "The name %s is already used in the folder %s. Please choose a different name." : "نام %s قبلاً در پوشه %s استفاده شده است. لطفاً نام دیگری انتخاب کنید",
     "Error when creating the file" : "خطا در ایجاد فایل",
     "You are not allowed to open this pad." : "شما مجاز به باز کردن این پد نیستید",
     "URL in your Etherpad/Ethercalc document does not match the allowed server" : "URL سند اترپد/اترکَلک شما با سرور مجاز مطابقت ندارد",

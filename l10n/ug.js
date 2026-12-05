@@ -6,7 +6,6 @@ OC.L10N.register(
     "Incorrect padname." : "خاتا ئىسىم.",
     "Invalid name, '\\', '/', '<', '>', ':', '\"', '|', '?' and '*' are not allowed." : "ئىناۋەتسىز ئىسىم ، '\\', '/', '<', '>', ':', '' ',' | ','? ' ۋە '*' رۇخسەت قىلىنمايدۇ.",
     "The target folder has been moved or deleted." : "نىشان ھۆججەت قىسقۇچ يۆتكەلدى ياكى ئۆچۈرۈلدى.",
-    "The name %s is already used in the folder %s. Please choose a different name." : "%s دېگەن نام ئاللىقاچان %s ھۆججەت قىسقۇچىدا ئىشلىتىلگەن. باشقا ئىسىمنى تاللاڭ.",
     "Error when creating the file" : "ھۆججەت قۇرغاندا خاتالىق",
     "You are not allowed to open this pad." : "بۇ تاختىنى ئېچىشىڭىزغا رۇخسەت قىلىنمايدۇ.",
     "URL in your Etherpad/Ethercalc document does not match the allowed server" : "Etherpad / Ethercalc ھۆججىتىڭىزدىكى URL رۇخسەت قىلىنغان مۇلازىمېتىرغا ماس كەلمەيدۇ",

@@ -6,7 +6,6 @@ OC.L10N.register(
     "Incorrect padname." : "Neteisingas „padname“.",
     "Invalid name, '\\', '/', '<', '>', ':', '\"', '|', '?' and '*' are not allowed." : "Neleistinas pavadinimas, '\\', '/', '<', '>', ':', '\"', '|', '?' ir '*' yra neleidžiami.",
     "The target folder has been moved or deleted." : "Paskirties aplankas buvo perkeltas ar ištrintas.",
-    "The name %s is already used in the folder %s. Please choose a different name." : "Pavadinimas %s jau naudojamas aplanke %s. Pasirinkite kitokį pavadinimą.",
     "Error when creating the file" : "Klaida kuriant failą",
     "You are not allowed to open this pad." : "Neturite teisės atverti šios užrašinės.",
     "URL in your Etherpad/Ethercalc document does not match the allowed server" : "Jūsų „Etherpad“/„Ethercalc“ dokumente nurodytas URL neatitinka leidžiamo serverio",

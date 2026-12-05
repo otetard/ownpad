@@ -6,7 +6,6 @@ OC.L10N.register(
     "Incorrect padname." : "Jina la pad si sahihi.",
     "Invalid name, '\\', '/', '<', '>', ':', '\"', '|', '?' and '*' are not allowed." : "Jina batili, '\\', '/', '<', '>', ':', '\"', '|', '?' na '*' hairuhusiwi.",
     "The target folder has been moved or deleted." : "Folda inayolengwa imehamishwa au kufutwa.",
-    "The name %s is already used in the folder %s. Please choose a different name." : "Jina %s tayari linatumika kwenye folda %s. Tafadhali chagua jina tofauti.",
     "Error when creating the file" : "Hitilafu wakati wa kuunda faili",
     "You are not allowed to open this pad." : "Huruhusiwi kufungua pad hii.",
     "URL in your Etherpad/Ethercalc document does not match the allowed server" : "URL katika hati yako ya Etherpad/Ethercalc hailingani na seva inayoruhusiwa",

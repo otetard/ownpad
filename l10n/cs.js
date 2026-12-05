@@ -6,7 +6,6 @@ OC.L10N.register(
     "Incorrect padname." : "Nesprávný název bloku.",
     "Invalid name, '\\', '/', '<', '>', ':', '\"', '|', '?' and '*' are not allowed." : "Neplatný název, znaky „\\“, „/“, “<“, „>“, „:“, „\"“, „|“, „?“ a „*“ nejsou povoleny.",
     "The target folder has been moved or deleted." : "Cílová složka byla přesunuta nebo smazána.",
-    "The name %s is already used in the folder %s. Please choose a different name." : "Název %s je už použitý ve složce %s. Zvolte jiný název.",
     "Error when creating the file" : "Chyba při vytváření souboru",
     "You are not allowed to open this pad." : "Nemáte oprávnění k otevření tohoto bloku.",
     "URL in your Etherpad/Ethercalc document does not match the allowed server" : "URL ve vašem Etherpad/Ethercalc dokumentu se neshoduje s umožněným serverem",

@@ -6,7 +6,6 @@ OC.L10N.register(
     "Incorrect padname." : "pad 名稱不正確。",
     "Invalid name, '\\', '/', '<', '>', ':', '\"', '|', '?' and '*' are not allowed." : "檔名無效，不允許 \\ / < > : \" | ? * 字元。",
     "The target folder has been moved or deleted." : "目標資料夾已經被搬移或刪除",
-    "The name %s is already used in the folder %s. Please choose a different name." : "名稱 %s 在資料夾 %s 已被使用。請選擇其他名稱。",
     "Error when creating the file" : "建立檔案時發生錯誤",
     "You are not allowed to open this pad." : "您不被允許開啟此 pad。",
     "URL in your Etherpad/Ethercalc document does not match the allowed server" : "Etherpad/Ethercalc 文件中的 URL 與允許的伺服器不相符",

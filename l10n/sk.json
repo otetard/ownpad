@@ -4,7 +4,6 @@
     "Incorrect padname." : "Nesprávny názov padu.",
     "Invalid name, '\\', '/', '<', '>', ':', '\"', '|', '?' and '*' are not allowed." : "Nesprávne meno, '\\', '/', '<', '>', ':', '\"', '|', '?' a '*' nie sú povolené hodnoty.",
     "The target folder has been moved or deleted." : "Cieľový priečinok bol premiestnený alebo odstránený.",
-    "The name %s is already used in the folder %s. Please choose a different name." : "Názov %s sa už používa v priečinku %s. Vyberte iný názov.",
     "Error when creating the file" : "Pri vytváraní súboru došlo k chybe",
     "You are not allowed to open this pad." : "Nemáte oprávnenie otvoriť tento pad.",
     "URL in your Etherpad/Ethercalc document does not match the allowed server" : "URL v dokumente Etherpad/Ethercalc sa nezhoduje s povoleným serverom",

@@ -4,7 +4,6 @@
     "Incorrect padname." : "Felaktigt padnamn.",
     "Invalid name, '\\', '/', '<', '>', ':', '\"', '|', '?' and '*' are not allowed." : "Ogiltigt namn. Tecknen '\\', '/', '<', '>', ':', '\"', '|', '?' och '*' är inte tillåtna.",
     "The target folder has been moved or deleted." : "Målmappen har flyttats eller tagits bort.",
-    "The name %s is already used in the folder %s. Please choose a different name." : "Namnet %s används redan i mappen %s. Välj ett annat namn.",
     "Error when creating the file" : "Fel när filen skapades",
     "You are not allowed to open this pad." : "Du har inte behörighet att öppna detta pad-dokument.",
     "URL in your Etherpad/Ethercalc document does not match the allowed server" : "URL:en i ditt Etherpad-/Ethercalc-dokument matchar inte den tillåtna servern",
