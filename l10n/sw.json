@@ -18,7 +18,6 @@
     "Enable Etherpad" : "Washa Etherpad",
     "Etherpad Host" : "Mpangishi wa Etherpad",
     "You need to enable Etherpad API if you want to create “protected” pads, that will only be accessible through Nextcloud." : "Unahitaji kuwasha API ya Etherpad ikiwa unataka kuunda pedi \"zilizolindwa\", ambazo zitapatikana tu kupitia Nextcloud.",
-    "You have to host your Etherpad instance in a subdomain or sibbling domain of the one that is used by Nextcloud (due to cookie isolation)." : "Lazima uwe mwenyeji wa mfano wako wa Etherpad katika kikoa kidogo au kikoa cha ndugu cha kile kinachotumiwa na Nextcloud (kutokana na kutengwa kwa vidakuzi).",
     "Use Etherpad API" : "Tumia API ya Etherpad",
     "Enable OAuth2 authentication to communicate with Etherpad (introduced in Etherpad 2)" : "Washa uthibitishaji wa OAuth2 ili kuwasiliana na Etherpad (iliyoletwa katika Etherpad 2)",
     "Etherpad Apikey" : "Apikey ya Etherpad ",

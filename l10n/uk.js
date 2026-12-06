@@ -20,7 +20,6 @@ OC.L10N.register(
     "Enable Etherpad" : "Увімкнути Etherpad",
     "Etherpad Host" : "Etherpad Host",
     "You need to enable Etherpad API if you want to create “protected” pads, that will only be accessible through Nextcloud." : "Вам потрібно увімкнути Etherpad API, якщо ви хочете створити \"захищені\" педи, які будуть доступні лише через Nextcloud.",
-    "You have to host your Etherpad instance in a subdomain or sibbling domain of the one that is used by Nextcloud (due to cookie isolation)." : "Ви повинні розмістити свій екземпляр Etherpad у піддомені або домені-побратимі того, який використовується Nextcloud (через ізоляцію файлів cookie).",
     "Use Etherpad API" : "Використання API Etherpad",
     "Enable OAuth2 authentication to communicate with Etherpad (introduced in Etherpad 2)" : "Увімкніть автентифікацію OAuth2 для зв'язку з Etherpad (введено в Etherpad 2)",
     "Etherpad Apikey" : "Etherpad Apikey",

@@ -20,7 +20,6 @@ OC.L10N.register(
     "Enable Etherpad" : "Cumasaigh Etherpad",
     "Etherpad Host" : "Óstach Etherpad",
     "You need to enable Etherpad API if you want to create “protected” pads, that will only be accessible through Nextcloud." : "Ní mór duit Etherpad API a chumasú más mian leat pillíní “cosanta” a chruthú, nach mbeidh rochtain orthu ach trí Nextcloud.",
-    "You have to host your Etherpad instance in a subdomain or sibbling domain of the one that is used by Nextcloud (due to cookie isolation)." : "Caithfidh tú do shampla Etherpad a óstáil i bhfofhearann ​​nó i bhfearann ​​​​siblínithe den cheann a úsáideann Nextcloud (mar gheall ar leithlisiú fianán).",
     "Use Etherpad API" : "Úsáid Etherpad API",
     "Enable OAuth2 authentication to communicate with Etherpad (introduced in Etherpad 2)" : "Cumasaigh fíordheimhniú OAuth2 chun cumarsáid a dhéanamh le Etherpad (a tugadh isteach in Etherpad 2)",
     "Etherpad Apikey" : "Etherpad Apikey",

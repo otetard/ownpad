@@ -18,7 +18,6 @@
     "Enable Etherpad" : "Povoliť Etherpad",
     "Etherpad Host" : "Hostiteľ Etherpadu",
     "You need to enable Etherpad API if you want to create “protected” pads, that will only be accessible through Nextcloud." : "Ak chcete vytvárať „chránené“ pady, ktoré budú prístupné iba prostredníctvom Nextcloudu, musíte povoliť Etherpad API.",
-    "You have to host your Etherpad instance in a subdomain or sibbling domain of the one that is used by Nextcloud (due to cookie isolation)." : "Inštanciu Etherpadu musíte hostovať na subdoméne alebo sesterskej doméne domény, ktorú používa Nextcloud (z dôvodu izolácie súborov cookie).",
     "Use Etherpad API" : "Použiť rozhranie API Etherpadu",
     "Enable OAuth2 authentication to communicate with Etherpad (introduced in Etherpad 2)" : "Povoliť overovanie OAuth2 na komunikáciu s Etherpadom (zavedené v Etherpade 2)",
     "Etherpad Apikey" : "Kľúč API Etherpadu",

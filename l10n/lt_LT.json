@@ -18,7 +18,6 @@
     "Enable Etherpad" : "Įjungti „Etherpad“",
     "Etherpad Host" : "„Etherpad“ serveris",
     "You need to enable Etherpad API if you want to create “protected” pads, that will only be accessible through Nextcloud." : "Norėdami kurti „apsaugotus“ „Etherpad“ dokumentus, pasiekiamus tik per „Nextcloud“, turite įjungti „Etherpad“ API.",
-    "You have to host your Etherpad instance in a subdomain or sibbling domain of the one that is used by Nextcloud (due to cookie isolation)." : "Savo „Etherpad“ egzempliorių turite talpinti subdomene arba gretutiniame domene to domeno, kurį naudoja „Nextcloud“ (dėl slapukų izoliacijos).",
     "Use Etherpad API" : "Naudokite „Etherpad“ API",
     "Enable OAuth2 authentication to communicate with Etherpad (introduced in Etherpad 2)" : "Įgalinkite OAuth2 autentifikavimą ryšiui su „Etherpad“ palaikyti (įvesta „Etherpad 2“ versijoje)",
     "Etherpad Apikey" : "„Etherpad“ API raktas",

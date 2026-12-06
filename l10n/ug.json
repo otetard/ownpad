@@ -18,7 +18,6 @@
     "Enable Etherpad" : "Etherpad نى قوزغىتىڭ",
     "Etherpad Host" : "Etherpad Host",
     "You need to enable Etherpad API if you want to create “protected” pads, that will only be accessible through Nextcloud." : "ئەگەر سىز «قوغدىلىدىغان» تاختا قۇرماقچى بولسىڭىز ، Etherpad API نى قوزغىتىشىڭىز كېرەك ، پەقەت Nextcloud ئارقىلىقلا زىيارەت قىلغىلى بولىدۇ.",
-    "You have to host your Etherpad instance in a subdomain or sibbling domain of the one that is used by Nextcloud (due to cookie isolation)." : "سىز Etherpad مىسالىڭىزنى Nextcloud ئىشلىتىدىغان تارماق تور بېكەت ياكى قېرىنداشلار دائىرىسىدە ساھىبخانلىق قىلىشىڭىز كېرەك (ساقلانمىلارنىڭ يېگانە بولۇشى سەۋەبىدىن).",
     "Use Etherpad API" : "Etherpad API نى ئىشلىتىڭ",
     "Enable OAuth2 authentication to communicate with Etherpad (introduced in Etherpad 2)" : "Etherpad بىلەن ئالاقە قىلىش ئۈچۈن OAuth2 دەلىللەشنى قوزغىتىڭ (Etherpad 2 دە تونۇشتۇرۇلغان)",
     "Etherpad Apikey" : "Etherpad Apikey",

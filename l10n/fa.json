@@ -18,7 +18,6 @@
     "Enable Etherpad" : "فعال‌سازی اترپد",
     "Etherpad Host" : "میزبان اترپد",
     "You need to enable Etherpad API if you want to create “protected” pads, that will only be accessible through Nextcloud." : "اگر می‌خواهید پدهای «محافظت‌شده» ایجاد کنید که فقط از طریق نکست‌کلود قابل دسترسی باشند، باید API اترپد را فعال کنید",
-    "You have to host your Etherpad instance in a subdomain or sibbling domain of the one that is used by Nextcloud (due to cookie isolation)." : "باید نمونه اترپد خود را در یک زیردامنه یا دامنه هم‌سطح با دامنه‌ای که نکست‌کلود استفاده می‌کند میزبانی کنید (به دلیل جداسازی کوکی)",
     "Use Etherpad API" : "استفاده از API اترپد",
     "Enable OAuth2 authentication to communicate with Etherpad (introduced in Etherpad 2)" : "فعال‌سازی احراز هویت OAuth2 برای ارتباط با اترپد (معرفی‌شده در اترپد ۲)",
     "Etherpad Apikey" : "کلید API اترپد",
