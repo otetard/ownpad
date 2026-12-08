@@ -1,0 +1,4 @@
+{ "translations": {
+    "Invalid name, '\\', '/', '<', '>', ':', '\"', '|', '?' and '*' are not allowed." : "Nomine invalide, '\\', '/', '<', '>', ':', '\"', '|', '?' and '*' non es permittite."
+},"pluralForm" :"nplurals=2; plural=(n != 1);"
+}

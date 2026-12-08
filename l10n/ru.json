@@ -1,5 +1,5 @@
 { "translations": {
-    "Share not found" : "Ресурс с общим доступом не найден",
+    "Share not found" : "Общий доступ не найден",
     "Unable to communicate with Etherpad API due to the following error: “%s”." : "Не удалось установить связь с API Etherpad из-за следующей ошибки: «%s».",
     "Incorrect padname." : "Неправильное имя документа.",
     "Invalid name, '\\', '/', '<', '>', ':', '\"', '|', '?' and '*' are not allowed." : "Неправильное имя, символы '\\', '/', '<', '>', ':', '\"', '|', '?' и '*' недопустимы.",

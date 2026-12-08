@@ -6,6 +6,7 @@ OC.L10N.register(
     "Incorrect padname." : "Неправильний псевдонім.",
     "Invalid name, '\\', '/', '<', '>', ':', '\"', '|', '?' and '*' are not allowed." : "Недійсне ім'я: '\\', '/', '<', '>', ':', '\"', '|', '?' та '*' не дозволено.",
     "The target folder has been moved or deleted." : "Каталог призначення було переміщено або вилучено.",
+    "The name %1$s is already used in the folder %2$s. Please choose a different name." : "Ім'я %1$s вже використовується у теці %2$s. Будь ласка, виберіть інше ім'я.",
     "Error when creating the file" : "Помилка при створенні файлу",
     "You are not allowed to open this pad." : "Ви не маєте права відкривати цей блокнот.",
     "URL in your Etherpad/Ethercalc document does not match the allowed server" : "Адреса посилання в документі Etherpad/Ethercalc не відповідає дозволеній сервером",
