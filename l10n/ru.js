@@ -1,7 +1,7 @@
 OC.L10N.register(
     "ownpad",
     {
-    "Share not found" : "Общий доступ не найден",
+    "Share not found" : "Общий ресурс не найден",
     "Unable to communicate with Etherpad API due to the following error: “%s”." : "Не удалось установить связь с API Etherpad из-за следующей ошибки: «%s».",
     "Incorrect padname." : "Неправильное имя документа.",
     "Invalid name, '\\', '/', '<', '>', ':', '\"', '|', '?' and '*' are not allowed." : "Неправильное имя, символы '\\', '/', '<', '>', ':', '\"', '|', '?' и '*' недопустимы.",

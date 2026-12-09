@@ -4,7 +4,7 @@ OC.L10N.register(
     "Share not found" : "Zdieľanie sa nenašlo",
     "Unable to communicate with Etherpad API due to the following error: “%s”." : "S rozhraním Etherpad API sa nepodarilo komunikovať z dôvodu tejto chyby: „%s“.",
     "Incorrect padname." : "Nesprávny názov padu.",
-    "Invalid name, '\\', '/', '<', '>', ':', '\"', '|', '?' and '*' are not allowed." : "Nesprávne meno, '\\', '/', '<', '>', ':', '\"', '|', '?' a '*' nie sú povolené hodnoty.",
+    "Invalid name, '\\', '/', '<', '>', ':', '\"', '|', '?' and '*' are not allowed." : "Názov je neplatný. Znaky '\\', '/', '<', '>', ':', '\"', '|', '?' a '*' nie sú povolené.",
     "The target folder has been moved or deleted." : "Cieľový priečinok bol premiestnený alebo odstránený.",
     "The name %1$s is already used in the folder %2$s. Please choose a different name." : "Názov %1$s sa už používa v priečinku %2$s. Vyberte iný názov.",
     "Error when creating the file" : "Pri vytváraní súboru došlo k chybe",
