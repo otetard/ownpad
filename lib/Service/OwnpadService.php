@@ -13,8 +13,10 @@ namespace OCA\Ownpad\Service;
 
 use Exception;
 
-use OCP\IConfig;
+use OCP\IL10N;
 use OCP\IUserSession;
+use OCP\L10N\IFactory;
+use OCP\Security\ISecureRandom;
 
 class OwnpadService {
 	private $eplHost;
@@ -32,38 +34,41 @@ class OwnpadService {
 	public const EPL_CODE_INVALID_FUNCTION = 3;
 	public const EPL_CODE_INVALID_API_KEY = 4;
 
+	private IL10N $l10nFiles;
+
 	public function __construct(
-		private IConfig $config,
-		private IUserSession $userSession
+		private ConfigService $config,
+		private IUserSession $userSession,
+		private ISecureRandom $secureRandom,
+		private IL10N $l10n,
+		IFactory $l10nFactory,
 	) {
-		$this->config = $config;
-		$this->userSession = $userSession;
+		$this->l10nFiles = $l10nFactory->get('files');
 
-		if($this->config->getAppValue('ownpad', 'ownpad_etherpad_enable', 'no') !== 'no' and
-		   $this->config->getAppValue('ownpad', 'ownpad_etherpad_useapi', 'no') !== 'no') {
-			$this->eplHost = $this->config->getAppValue('ownpad', 'ownpad_etherpad_host', '');
-			$this->eplHostApi = $this->eplHost . "/api";
+		if ($this->config->isEtherpadApiEnabled()) {
+			$this->eplHost = rtrim($this->config->getEtherpadHost(), '/');
+			$this->eplHostApi = $this->eplHost . '/api';
 
-			if ($this->config->getAppValue('ownpad', 'ownpad_etherpad_enable_oauth', 'no') === 'no') {
-				$this->eplApiKey = $this->config->getAppValue('ownpad', 'ownpad_etherpad_apikey', '');
+			if (!$this->config->isEtherpadOauthEnabled()) {
+				$this->eplApiKey = $this->config->getString('ownpad_etherpad_apikey');
 			} else {
 				$this->eplEnableOIDC = true;
-				$this->eplClientId = $this->config->getAppValue('ownpad', 'ownpad_etherpad_client_id', '');
-				$this->eplClientSecret = $this->config->getAppValue('ownpad', 'ownpad_etherpad_client_secret', '');
+				$this->eplClientId = $this->config->getString('ownpad_etherpad_client_id');
+				$this->eplClientSecret = $this->config->getString('ownpad_etherpad_client_secret');
 			}
 		}
 	}
 
 	public function create($dir, $padname, $type, $protected) {
 		// Generate a random pad name
-		$token = \OC::$server->getSecureRandom()->generate(rand(32, 50), \OCP\Security\ISecureRandom::CHAR_LOWER.\OCP\Security\ISecureRandom::CHAR_DIGITS);
+		$token = $this->secureRandom->generate(random_int(32, 50), ISecureRandom::CHAR_LOWER . ISecureRandom::CHAR_DIGITS);
 
-		$l10n = \OC::$server->getL10N('ownpad');
-		$l10n_files = \OC::$server->getL10N('files');
+		$l10n = $this->l10n;
+		$l10n_files = $this->l10nFiles;
 
 		if($type === "ethercalc") {
 			$ext = "calc";
-			$host = \OC::$server->getConfig()->getAppValue('ownpad', 'ownpad_ethercalc_host', false);
+			$host = $this->config->getEthercalcHost();
 
 			/*
 			 * Prepend the calc’s name with a `=` to enable multisheet
@@ -77,8 +82,7 @@ class OwnpadService {
 		} elseif($type === "etherpad") {
 			$padID = $token;
 
-			$config = \OC::$server->getConfig();
-			if($config->getAppValue('ownpad', 'ownpad_etherpad_enable', 'no') !== 'no' and $config->getAppValue('ownpad', 'ownpad_etherpad_useapi', 'no') !== 'no') {
+			if ($this->config->isEtherpadApiEnabled()) {
 				try {
 					if($protected === true) {
 						// Create a protected (group) pad via API
@@ -95,7 +99,7 @@ class OwnpadService {
 			}
 
 			$ext = "pad";
-			$host = \OC::$server->getConfig()->getAppValue('ownpad', 'ownpad_etherpad_host', false);
+			$host = $this->config->getEtherpadHost();
 			$url = sprintf("%s/p/%s", rtrim($host, "/"), $padID);
 		}
 
@@ -138,12 +142,12 @@ class OwnpadService {
 	}
 
 	public function parseOwnpadContent($file, $content, bool $publicMode = false) {
-		$l10n = \OC::$server->getL10N('ownpad');
+		$l10n = $this->l10n;
 
 		preg_match('/URL=(.*)$/', $content, $matches);
 		$url = $matches[1];
 
-		$eplHostApi = $this->config->getAppValue('ownpad', 'ownpad_etherpad_host', '');
+		$eplHostApi = $this->config->getEtherpadHost();
 		$eplHostApi = rtrim($eplHostApi, '/');
 		$protectedPadRegex = sprintf('/%s\/p\/(g\.\w{16})\\$(.*)$/', preg_quote($eplHostApi, '/'));
 		$match = preg_match($protectedPadRegex, $url, $matches);
@@ -164,7 +168,7 @@ class OwnpadService {
 			$author = $this->etherpadCallApi("createAuthorIfNotExistsFor", ["authorMapper" => $username, "name" => $displayName]);
 			$session = $this->etherpadCallApi('createSession', ["groupID" => $groupID, "authorID" => $author->authorID, "validUntil" => time() + 3600]);
 
-			$cookieDomain = $this->config->getAppValue('ownpad', 'ownpad_etherpad_cookie_domain', '');
+			$cookieDomain = $this->config->getString('ownpad_etherpad_cookie_domain');
 			setcookie('sessionID', $session->sessionID, 0, '/', $cookieDomain, true, false);
 		}
 
@@ -192,9 +196,11 @@ class OwnpadService {
 
 		// Get Host-URL
 		if($fileending === "calc") {
-			$host = \OC::$server->getConfig()->getAppValue('ownpad', 'ownpad_ethercalc_host', false);
+			$host = $this->config->getEthercalcHost();
 		} elseif($fileending === "pad") {
-			$host = \OC::$server->getConfig()->getAppValue('ownpad', 'ownpad_etherpad_host', false);
+			$host = $this->config->getEtherpadHost();
+		} else {
+			throw new OwnpadException($l10n->t('Unsupported file type.'));
 		}
 
 		if(substr($host, -1, 1) !== '/') {
@@ -232,8 +238,7 @@ class OwnpadService {
 		try {
 			return $this->etherpadCallApi('checkToken');
 		} catch(Exception) {
-			$l10n = \OC::$server->getL10N('ownpad');
-			throw new OwnpadException($l10n->t('Invalid authentication credentials'));
+			throw new OwnpadException($this->l10n->t('Invalid authentication credentials'));
 		}
 	}
 
@@ -327,8 +332,7 @@ class OwnpadService {
 		$result = file_get_contents($oidcUrl, false, $context);
 
 		if ($result === false) {
-			$l10n = \OC::$server->getL10N('ownpad');
-			throw new OwnpadException($l10n->t('Unable to authenticate to Etherpad API'));
+			throw new OwnpadException($this->l10n->t('Unable to authenticate to Etherpad API'));
 		}
 
 		$result = json_decode($result);
