@@ -68,7 +68,8 @@ async function createNewOwnpadDocument(context, filename, type, isProtected) {
 	const data = response.data.data
 	return {
 		fileid: parseInt(data.id),
-		source: context.source + '/' + encodeURIComponent(data.name),
+		// `source` must not be encoded: @nextcloud/files encodes it when needed (`encodedSource`)
+		source: context.source + '/' + data.name,
 		mtime: new Date(data.mtime * 1000),
 		size: data.size,
 		permissions: data.permissions,
