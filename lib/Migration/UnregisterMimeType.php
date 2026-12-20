@@ -26,26 +26,30 @@ use Symfony\Component\Console\Output\ConsoleOutput;
 
 class UnregisterMimeType implements IRepairStep {
 
-	private $mimeTypeLoader;
-	private $updateJS;
-
-	public function __construct(UpdateJS $updateJS, IMimeTypeLoader $mimeTypeLoader) {
-		$this->updateJS = $updateJS;
-		$this->mimeTypeLoader = $mimeTypeLoader;
+	public function __construct(
+		private UpdateJS $updateJS,
+		private IMimeTypeLoader $mimeTypeLoader,
+	) {
 	}
 
-	public function getName() {
+	public function getName(): string {
 		return 'Unregister MIME types for Ownpad.';
 	}
 
-	public function run(IOutput $output) {
+	public function run(IOutput $output): void {
 		$output->info('Unregistering the MIME types…');
 		$this->unRegisterMimeTypes();
 
 		$output->info('Remove MIME types icons to core/img directory.');
-		$this->deleteIcons();
+		$this->deleteIcons($output);
 
-		$this->updateJS->run(new StringInput(''), new ConsoleOutput());
+		// The server root (`core/js/mimetypelist.js`) may be read-only,
+		// e.g. on immutable installations: don’t fail the whole upgrade.
+		try {
+			$this->updateJS->run(new StringInput(''), new ConsoleOutput());
+		} catch (\Throwable $e) {
+			$output->warning('Unable to update mimetypelist.js: ' . $e->getMessage() . '. Run `occ maintenance:mimetype:update-js` manually.');
+		}
 	}
 
 	private function unRegisterMimeTypes() {
@@ -85,13 +89,15 @@ class UnregisterMimeType implements IRepairStep {
 		file_put_contents($filename, json_encode($obj, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
 	}
 
-	private function deleteIcons() {
+	private function deleteIcons(IOutput $output): void {
 		$icons = ['pad', 'calc'];
 		foreach ($icons as $icon) {
 			$source = __DIR__ . '/../../img/' . $icon . '.svg';
 			$target = \OC::$SERVERROOT . '/core/img/filetypes/' . $icon . '.svg';
 			if (file_exists($target) && md5_file($target) === md5_file($source)) {
-				unlink($target);
+				if (!@unlink($target)) {
+					$output->warning("Unable to remove $target.");
+				}
 			}
 		}
 	}
