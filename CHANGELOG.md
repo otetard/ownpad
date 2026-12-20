@@ -4,6 +4,30 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## 0.14.0
+
+### Changed
+
+- Add support for Nextcloud 33, 34 and 35. Drop support for Nextcloud
+  32 and older (use Ownpad 0.13.x there).
+- Require PHP 8.3 or later.
+- Migrate the “New” file menu entries to `@nextcloud/files` v4.
+- Replace private and removed Nextcloud APIs (`\OC::$server`,
+  `\OC_Util`, `\OC\Files`) with public ones.
+- Call Etherpad’s API through Nextcloud’s HTTP client (honours proxy
+  and TLS settings).
+- Only administrators can test the Etherpad credentials.
+
+### Fixed
+
+- Open pads shared through public links again, including pads inside
+  shared folders. Password-protected shares are enforced.
+- Store the “Use Etherpad API” and API key settings under the keys
+  the backend reads, and migrate values stored under the wrong keys.
+- Don’t fail the app upgrade when the server root is read-only.
+- Fix HTTP 500 errors on every page on Nextcloud 35 when Etherpad or
+  Ethercalc is enabled (removed `addAllowedChildSrcDomain()` CSP API).
+
 ## 0.13.2
 
 ### Changed
