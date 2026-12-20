@@ -11,20 +11,19 @@
 
 namespace OCA\Ownpad\Listeners;
 
+use OCA\Ownpad\Service\ConfigService;
 use OCP\AppFramework\Http\ContentSecurityPolicy;
 use OCP\EventDispatcher\Event;
 use OCP\EventDispatcher\IEventListener;
-use OCP\IConfig;
 use OCP\Security\CSP\AddContentSecurityPolicyEvent;
 
+/**
+ * @template-implements IEventListener<AddContentSecurityPolicyEvent>
+ */
 class CSPListener implements IEventListener {
-	/** @var IConfig */
-	private $config;
-
 	public function __construct(
-		IConfig $config
+		private ConfigService $config,
 	) {
-		$this->config = $config;
 	}
 
 	public function handle(Event $event): void {
@@ -34,14 +33,14 @@ class CSPListener implements IEventListener {
 
 		$policy = new ContentSecurityPolicy();
 
-		if($this->config->getAppValue('ownpad', 'ownpad_etherpad_enable', 'no') !== 'no') {
-			$policy->addAllowedFrameDomain($this->config->getAppValue('ownpad', 'ownpad_etherpad_host', ''));
-			$policy->addAllowedChildSrcDomain($this->config->getAppValue('ownpad', 'ownpad_etherpad_host', ''));
+		if ($this->config->isEtherpadEnabled() && $this->config->getEtherpadHost() !== '') {
+			$policy->addAllowedFrameDomain($this->config->getEtherpadHost());
+			$policy->addAllowedChildSrcDomain($this->config->getEtherpadHost());
 		}
 
-		if($this->config->getAppValue('ownpad', 'ownpad_ethercalc_enable', 'no') !== 'no') {
-			$policy->addAllowedFrameDomain($this->config->getAppValue('ownpad', 'ownpad_ethercalc_host', ''));
-			$policy->addAllowedChildSrcDomain($this->config->getAppValue('ownpad', 'ownpad_ethercalc_host', ''));
+		if ($this->config->isEthercalcEnabled() && $this->config->getEthercalcHost() !== '') {
+			$policy->addAllowedFrameDomain($this->config->getEthercalcHost());
+			$policy->addAllowedChildSrcDomain($this->config->getEthercalcHost());
 		}
 
 		$event->addPolicy($policy);

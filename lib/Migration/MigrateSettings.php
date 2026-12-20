@@ -11,36 +11,25 @@
 
 namespace OCA\Ownpad\Migration;
 
-use OCP\IConfig;
+use OCA\Ownpad\Service\ConfigService;
 use OCP\Migration\IOutput;
 use OCP\Migration\IRepairStep;
 
 class MigrateSettings implements IRepairStep {
-
-	/** @var IConfig */
-	private $config;
-
-	/**
-	 * @param IConfig $config
-	 */
-	public function __construct(IConfig $config) {
-		$this->config = $config;
+	public function __construct(
+		private ConfigService $config,
+	) {
 	}
 
-	public function getName() {
+	public function getName(): string {
 		return '0.5.2 introduces a new checkbox to enable/disable Etherpad/Ethercalc.';
 	}
 
-	public function run(IOutput $output) {
-		$installedVersion = $this->config->getAppValue('ownpad', 'installed_version', '0.0.0');
-		if(version_compare($installedVersion, '0.5.2', '<')) {
-			$appConfig = \OC::$server->getConfig();
-
-			$enabled = ($appConfig->getAppValue('ownpad', 'ownpad_etherpad_host', '') !== '') ? 'yes' : 'no';
-			$appConfig->setAppValue('ownpad', 'ownpad_etherpad_enable', $enabled);
-
-			$enabled = ($appConfig->getAppValue('ownpad', 'ownpad_ethercalc_host', '') !== '') ? 'yes' : 'no';
-			$appConfig->setAppValue('ownpad', 'ownpad_ethercalc_enable', $enabled);
+	public function run(IOutput $output): void {
+		$installedVersion = $this->config->getString('installed_version', '0.0.0');
+		if (version_compare($installedVersion, '0.5.2', '<')) {
+			$this->config->setBool('ownpad_etherpad_enable', $this->config->getEtherpadHost() !== '');
+			$this->config->setBool('ownpad_ethercalc_enable', $this->config->getEthercalcHost() !== '');
 		}
 	}
 }

@@ -16,6 +16,7 @@ use \OCP\AppFramework\Http;
 use \OCP\AppFramework\Http\JSONResponse;
 use \OCP\IRequest;
 
+use OCA\Ownpad\Service\ConfigService;
 use OCA\Ownpad\Service\OwnpadException;
 use OCA\Ownpad\Service\OwnpadService;
 
@@ -24,22 +25,25 @@ class AjaxController extends Controller {
 	/** @var OwnpadService */
 	private $service;
 
-	public function __construct($appName, IRequest $request, OwnpadService $service) {
+	/** @var ConfigService */
+	private $config;
+
+	public function __construct($appName, IRequest $request, OwnpadService $service, ConfigService $config) {
 		parent::__construct($appName, $request);
 		$this->service = $service;
+		$this->config = $config;
 	}
 
 	/**
 	 * @NoAdminRequired
 	 */
 	public function getconfig() {
-		$config = [];
-
-		$appConfig = \OC::$server->getConfig();
-		$config['ownpad_etherpad_enable'] = $appConfig->getAppValue('ownpad', 'ownpad_etherpad_enable', 'no');
-		$config['ownpad_etherpad_public_enable'] = $appConfig->getAppValue('ownpad', 'ownpad_etherpad_public_enable', 'no');
-		$config['ownpad_etherpad_useapi'] = $appConfig->getAppValue('ownpad', 'ownpad_etherpad_useapi', 'no');
-		$config['ownpad_ethercalc_enable'] = $appConfig->getAppValue('ownpad', 'ownpad_ethercalc_enable', 'no');
+		$config = [
+			'ownpad_etherpad_enable' => $this->config->getYesNo('ownpad_etherpad_enable'),
+			'ownpad_etherpad_public_enable' => $this->config->getYesNo('ownpad_etherpad_public_enable'),
+			'ownpad_etherpad_useapi' => $this->config->getYesNo('ownpad_etherpad_useapi'),
+			'ownpad_ethercalc_enable' => $this->config->getYesNo('ownpad_ethercalc_enable'),
+		];
 
 		return new JSONResponse(["data" => $config]);
 	}
