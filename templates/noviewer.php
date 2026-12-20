@@ -17,7 +17,7 @@ $error = $_['error'];
       <span>Title</span><strong><?php p($title); ?></strong>
     </div>
     <div style="background-color: white; height: 100%; width: 100%;">
-     <p><?php p($l->t("Your Etherpad/Ethercalc document could not be opened, the following error was reported: “%s”.", [$error])); ?></p>
+     <p><?php p($l->t('Your Etherpad/Ethercalc document could not be opened, the following error was reported: “%s”.', [$error])); ?></p>
     </div>
   </body>
 </html>

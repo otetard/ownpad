@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Nextcloud - Ownpad
  *
@@ -12,7 +13,6 @@
 namespace OCA\Ownpad\Service;
 
 use Exception;
-
 use OCP\Files\File;
 use OCP\Files\Folder;
 use OCP\Files\GenericFileException;
@@ -33,10 +33,10 @@ class OwnpadService {
 	private $eplHost;
 	private $eplHostApi;
 
-	private $eplApiKey = "";
+	private $eplApiKey = '';
 	private $eplEnableOIDC = false;
-	private $eplClientId = "";
-	private $eplClientSecret = "";
+	private $eplClientId = '';
+	private $eplClientSecret = '';
 
 	public const EPL_API_VERSION = '1.2.11';
 	public const EPL_CODE_OK = 0;
@@ -229,8 +229,8 @@ class OwnpadService {
 		 * We are facing a “protected” pad. Call for Etherpad API to
 		 * create the session and then properly configure the cookie.
 		 */
-		if($match) {
-			if($publicMode === true) {
+		if ($match) {
+			if ($publicMode === true) {
 				throw new OwnpadException($l10n->t('You are not allowed to open this pad.'));
 			}
 
@@ -268,19 +268,19 @@ class OwnpadService {
 
 		// Check for valid URL
 		// Get File-Ending
-		$split = explode(".", $file);
+		$split = explode('.', $file);
 		$fileending = $split[count($split) - 1];
 
 		// Get Host-URL
-		if($fileending === "calc") {
+		if ($fileending === 'calc') {
 			$host = $this->config->getEthercalcHost();
-		} elseif($fileending === "pad") {
+		} elseif ($fileending === 'pad') {
 			$host = $this->config->getEtherpadHost();
 		} else {
 			throw new OwnpadException($l10n->t('Unsupported file type.'));
 		}
 
-		if(substr($host, -1, 1) !== '/') {
+		if (substr($host, -1, 1) !== '/') {
 			$host .= '/';
 		}
 
@@ -290,18 +290,18 @@ class OwnpadService {
 		$hostreg = preg_replace("/\//", "\/", $host);
 
 		// Final Regex-String
-		if($fileending === "calc") {
+		if ($fileending === 'calc') {
 			/*
 			 * Ethercalc documents with “multisheet” support starts
 			 * with a `=`.
 			 */
-			$regex = "/^".$hostreg."=?[^\/]+$/";
-		} elseif($fileending === "pad") {
+			$regex = '/^' . $hostreg . "=?[^\/]+$/";
+		} elseif ($fileending === 'pad') {
 			/*
 			 * Etherpad documents can contain special characters, for
 			 * “protected pads” for example.
 			 */
-			$regex = "/^".$hostreg."p\/[^\/]+$/";
+			$regex = '/^' . $hostreg . "p\/[^\/]+$/";
 		}
 
 		if (preg_match($regex, $url) !== 1) {
@@ -314,7 +314,7 @@ class OwnpadService {
 	public function testEtherpadToken() {
 		try {
 			return $this->etherpadCallApi('checkToken');
-		} catch(Exception) {
+		} catch (Exception) {
 			throw new OwnpadException($this->l10n->t('Invalid authentication credentials'));
 		}
 	}
@@ -392,7 +392,7 @@ class OwnpadService {
 
 	protected function etherpadConvertBools($candidate) {
 		if (is_bool($candidate)) {
-			return $candidate? "true" : "false";
+			return $candidate? 'true' : 'false';
 		}
 		return $candidate;
 	}
