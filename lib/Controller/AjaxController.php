@@ -11,33 +11,27 @@
 
 namespace OCA\Ownpad\Controller;
 
-use \OCP\AppFramework\Controller;
-use \OCP\AppFramework\Http;
-use \OCP\AppFramework\Http\JSONResponse;
-use \OCP\IRequest;
-
 use OCA\Ownpad\Service\ConfigService;
 use OCA\Ownpad\Service\OwnpadException;
 use OCA\Ownpad\Service\OwnpadService;
+use OCP\AppFramework\Controller;
+use OCP\AppFramework\Http;
+use OCP\AppFramework\Http\Attribute\NoAdminRequired;
+use OCP\AppFramework\Http\JSONResponse;
+use OCP\IRequest;
 
 class AjaxController extends Controller {
-
-	/** @var OwnpadService */
-	private $service;
-
-	/** @var ConfigService */
-	private $config;
-
-	public function __construct($appName, IRequest $request, OwnpadService $service, ConfigService $config) {
+	public function __construct(
+		string $appName,
+		IRequest $request,
+		private OwnpadService $service,
+		private ConfigService $config,
+	) {
 		parent::__construct($appName, $request);
-		$this->service = $service;
-		$this->config = $config;
 	}
 
-	/**
-	 * @NoAdminRequired
-	 */
-	public function getconfig() {
+	#[NoAdminRequired]
+	public function getconfig(): JSONResponse {
 		$config = [
 			'ownpad_etherpad_enable' => $this->config->getYesNo('ownpad_etherpad_enable'),
 			'ownpad_etherpad_public_enable' => $this->config->getYesNo('ownpad_etherpad_public_enable'),
@@ -45,13 +39,11 @@ class AjaxController extends Controller {
 			'ownpad_ethercalc_enable' => $this->config->getYesNo('ownpad_ethercalc_enable'),
 		];
 
-		return new JSONResponse(["data" => $config]);
+		return new JSONResponse(['data' => $config]);
 	}
 
-	/**
-	 * @NoAdminRequired
-	 */
-	public function newpad(string $dir = '', string $padname = '', string $type = '', bool $protected = false) {
+	#[NoAdminRequired]
+	public function newpad(string $dir = '', string $padname = '', string $type = '', bool $protected = false): JSONResponse {
 		$dir = '/' . trim($dir, '/\\');
 		$padname = trim($padname, '/\\');
 		$type = trim($type, '/\\');
@@ -62,7 +54,7 @@ class AjaxController extends Controller {
 				'data' => $data,
 				'status' => 'success',
 			]);
-		} catch(OwnpadException $e) {
+		} catch (OwnpadException $e) {
 			$message = [
 				'data' => ['message' => $e->getMessage()],
 				'status' => 'error',
@@ -72,16 +64,17 @@ class AjaxController extends Controller {
 	}
 
 	/**
-	 * @NoAdminRequired
+	 * Only admins can test the Etherpad credentials (used by the admin
+	 * settings form).
 	 */
-	public function testetherpadtoken() {
+	public function testetherpadtoken(): JSONResponse {
 		try {
 			$this->service->testEtherpadToken();
 			return new JSONResponse([
 				'data' => null,
 				'status' => 'success',
 			]);
-		} catch(OwnpadException $e) {
+		} catch (OwnpadException $e) {
 			$message = [
 				'data' => ['message' => $e->getMessage()],
 				'status' => 'error',

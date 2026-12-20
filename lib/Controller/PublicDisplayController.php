@@ -16,55 +16,30 @@ use OCA\Ownpad\Service\OwnpadService;
 
 use OCP\App\IAppManager;
 use OCP\AppFramework\Controller;
+use OCP\AppFramework\Http\Attribute\NoCSRFRequired;
+use OCP\AppFramework\Http\Attribute\PublicPage;
 use OCP\AppFramework\Http\TemplateResponse;
 use OCP\Files\Folder;
 use OCP\Files\NotFoundException;
-use OCP\IConfig;
 use OCP\IRequest;
 use OCP\IURLGenerator;
 use OCP\Share\Exceptions\ShareNotFound;
 use OCP\Share\IManager;
 
 class PublicDisplayController extends Controller {
-
-	/** @var IURLGenerator */
-	private $urlGenerator;
-
-	/** @var IConfig */
-	private $config;
-
-	/** @var IAppManager */
-	private $appManager;
-
-	/** @var IManager */
-	private $shareManager;
-
-	/**
-	 * @param string $AppName
-	 * @param IRequest $request
-	 * @param IURLGenerator $urlGenerator
-	 */
 	public function __construct(
-		$AppName,
+		string $appName,
 		IRequest $request,
-		IURLGenerator $urlGenerator,
-		IAppManager $appManager,
-		IManager $shareManager,
-		OwnpadService $ownpadService
+		private IURLGenerator $urlGenerator,
+		private IAppManager $appManager,
+		private IManager $shareManager,
+		private OwnpadService $ownpadService,
 	) {
-		parent::__construct($AppName, $request);
-		$this->urlGenerator = $urlGenerator;
-		$this->appManager = $appManager;
-		$this->shareManager = $shareManager;
-		$this->ownpadService = $ownpadService;
+		parent::__construct($appName, $request);
 	}
 
-	/**
-	 * @PublicPage
-	 * @NoCSRFRequired
-	 *
-	 * @return TemplateResponse
-	 */
+	#[PublicPage]
+	#[NoCSRFRequired]
 	public function showPad($token) {
 		try {
 			$share = $this->shareManager->getShareByToken($token);
