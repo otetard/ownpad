@@ -36,12 +36,10 @@ class CSPListener implements IEventListener {
 
 		if ($this->config->isEtherpadEnabled() && $this->config->getEtherpadHost() !== '') {
 			$policy->addAllowedFrameDomain($this->config->getEtherpadHost());
-			$policy->addAllowedChildSrcDomain($this->config->getEtherpadHost());
 		}
 
 		if ($this->config->isEthercalcEnabled() && $this->config->getEthercalcHost() !== '') {
 			$policy->addAllowedFrameDomain($this->config->getEthercalcHost());
-			$policy->addAllowedChildSrcDomain($this->config->getEthercalcHost());
 		}
 
 		$event->addPolicy($policy);
