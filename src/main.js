@@ -1,4 +1,4 @@
-/**
+/*!
  * Nextcloud - Ownpad
  *
  * This file is licensed under the Affero General Public License
@@ -9,17 +9,16 @@
  */
 
 import { getCurrentUser } from '@nextcloud/auth'
-import { generateUrl } from '@nextcloud/router'
 import axios from '@nextcloud/axios'
-import { addNewFileMenuEntry, Permission, File } from '@nextcloud/files'
-import { t } from '@nextcloud/l10n'
-import { getUniqueName } from './utils/fileUtils.js'
-import { showSuccess, showError } from '@nextcloud/dialogs'
-import { logger } from './logger.js'
+import { showError, showSuccess } from '@nextcloud/dialogs'
 import { emit } from '@nextcloud/event-bus'
-
-import padSvg from '../img/pad.svg?raw'
+import { addNewFileMenuEntry, File, Permission } from '@nextcloud/files'
+import { t } from '@nextcloud/l10n'
+import { generateUrl } from '@nextcloud/router'
 import calcSvg from '../img/calc.svg?raw'
+import padSvg from '../img/pad.svg?raw'
+import { logger } from './logger.js'
+import { getUniqueName } from './utils/fileUtils.js'
 
 /**
  * Keep only the `<svg>` element (drop XML prolog, doctype and comments)
@@ -50,7 +49,15 @@ if (getCurrentUser() !== null) {
 
 const canCreate = (context) => Boolean(context.permissions & Permission.CREATE)
 
-const createNewOwnpadDocument = async (context, filename, type, isProtected) => {
+/**
+ * Ask the server to create a new pad (or calc) file.
+ *
+ * @param {import('@nextcloud/files').IFolder} context The folder in which to create the file
+ * @param {string} filename The name of the file to create
+ * @param {'etherpad'|'ethercalc'} type The type of document
+ * @param {boolean} isProtected Whether to create a protected (group) pad
+ */
+async function createNewOwnpadDocument(context, filename, type, isProtected) {
 	const response = await axios.post(generateUrl('/apps/ownpad/ajax/v1.0/newpad'), {
 		dir: context.path,
 		padname: filename,
@@ -68,7 +75,16 @@ const createNewOwnpadDocument = async (context, filename, type, isProtected) => 
 	}
 }
 
-const addNewOwnpadDocumentHandler = async (context, content, defaultName, type, isProtected) => {
+/**
+ * Handler of the new file menu entries.
+ *
+ * @param {import('@nextcloud/files').IFolder} context The current folder
+ * @param {import('@nextcloud/files').INode[]} content The current folder's content
+ * @param {string} defaultName The default name of the new file
+ * @param {'etherpad'|'ethercalc'} type The type of document
+ * @param {boolean} isProtected Whether to create a protected (group) pad
+ */
+async function addNewOwnpadDocumentHandler(context, content, defaultName, type, isProtected) {
 	const contentNames = content.map((node) => node.basename)
 	const name = getUniqueName(defaultName, contentNames)
 

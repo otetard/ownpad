@@ -17,7 +17,7 @@ import { generateUrl } from '@nextcloud/router'
 import { getSharingToken, isPublicShare } from '@nextcloud/sharing/public'
 
 export default {
-	name: 'Ownpad',
+	name: 'OwnpadViewer',
 
 	computed: {
 		iframeSrc() {
