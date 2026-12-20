@@ -22,6 +22,7 @@ use OCP\Files\IRootFolder;
 use OCP\Files\Node;
 use OCP\Files\NotFoundException;
 use OCP\Files\NotPermittedException;
+use OCP\Http\Client\IClientService;
 use OCP\IL10N;
 use OCP\IUserSession;
 use OCP\L10N\IFactory;
@@ -53,6 +54,7 @@ class OwnpadService {
 		private IL10N $l10n,
 		private IRootFolder $rootFolder,
 		private IFilenameValidator $filenameValidator,
+		private IClientService $clientService,
 		IFactory $l10nFactory,
 	) {
 		$this->l10nFiles = $l10nFactory->get('files');
@@ -236,8 +238,12 @@ class OwnpadService {
 
 			$username = $this->userSession->getUser()->getUID();
 			$displayName = $this->userSession->getUser()->getDisplayName();
-			$author = $this->etherpadCallApi("createAuthorIfNotExistsFor", ["authorMapper" => $username, "name" => $displayName]);
-			$session = $this->etherpadCallApi('createSession', ["groupID" => $groupID, "authorID" => $author->authorID, "validUntil" => time() + 3600]);
+			try {
+				$author = $this->etherpadCallApi('createAuthorIfNotExistsFor', ['authorMapper' => $username, 'name' => $displayName]);
+				$session = $this->etherpadCallApi('createSession', ['groupID' => $groupID, 'authorID' => $author->authorID, 'validUntil' => time() + 3600]);
+			} catch (Exception $e) {
+				throw new OwnpadException($l10n->t('Unable to communicate with Etherpad API due to the following error: “%s”.', [$e->getMessage()]));
+			}
 
 			$cookieDomain = $this->config->getString('ownpad_etherpad_cookie_domain');
 			setcookie('sessionID', $session->sessionID, 0, '/', $cookieDomain, true, false);
@@ -320,45 +326,50 @@ class OwnpadService {
 	 * client. Original source code is available here:
 	 * https://github.com/tomnomnom/etherpad-lite-client
 	 */
-	private function etherpadCallApi($function, array $arguments = array(), $method = 'GET') {
-		$params = array("http" => array("method" => $method, "ignore_errors" => true, "header" => "Content-Type:application/x-www-form-urlencoded"));
+	private function etherpadCallApi(string $function, array $arguments = [], string $method = 'GET'): mixed {
+		$options = [
+			'http_errors' => false,
+			'timeout' => 30,
+			'headers' => [],
+			// The Etherpad server is configured by the admin and is
+			// commonly hosted on the local network.
+			'nextcloud' => ['allow_local_address' => true],
+		];
 
 		if ($this->eplEnableOIDC) {
-			$token = $this->getBearerToken();
-			$params["http"]["header"] .= "\r\nAuthorization: Bearer {$token}";
+			$options['headers']['Authorization'] = 'Bearer ' . $this->getBearerToken();
 		} else {
-			$arguments["apikey"] = $this->eplApiKey;
+			$arguments['apikey'] = $this->eplApiKey;
 		}
 
-		$arguments = array_map(array($this, "etherpadConvertBools"), $arguments);
-		$arguments = http_build_query($arguments, "", "&");
-		$url = $this->eplHostApi."/".self::EPL_API_VERSION."/".$function;
+		$arguments = array_map([$this, 'etherpadConvertBools'], $arguments);
+		$url = $this->eplHostApi . '/' . self::EPL_API_VERSION . '/' . $function;
 
-		if ($method !== "POST") {
-			$url .= "?".$arguments;
-		} elseif ($method === "POST") {
-			$params["http"]["content"] = $arguments;
+		if ($method === 'POST') {
+			$options['body'] = $arguments;
+		} else {
+			$options['query'] = $arguments;
 		}
 
-		$context = stream_context_create($params);
-		$fp = fopen($url, "rb", false, $context);
-		$result = $fp ? stream_get_contents($fp) : null;
+		$client = $this->clientService->newClient();
+		$response = $method === 'POST' ? $client->post($url, $options) : $client->get($url, $options);
+		$result = (string)$response->getBody();
 
-		if(!$result) {
-			throw new \UnexpectedValueException("Empty or No Response from the server");
+		if ($result === '') {
+			throw new \UnexpectedValueException('Empty or No Response from the server');
 		}
 
 		$result = json_decode($result);
 
 		if ($result === null) {
-			throw new \UnexpectedValueException("JSON response could not be decoded");
+			throw new \UnexpectedValueException('JSON response could not be decoded');
 		}
 
 		if (!isset($result->code)) {
-			throw new \RuntimeException("API response has no code");
+			throw new \RuntimeException('API response has no code');
 		}
 		if (!isset($result->message)) {
-			throw new \RuntimeException("API response has no message");
+			throw new \RuntimeException('API response has no message');
 		}
 		if (!isset($result->data)) {
 			$result->data = null;
@@ -375,7 +386,7 @@ class OwnpadService {
 			case self::EPL_CODE_INVALID_FUNCTION:
 				throw new \BadFunctionCallException($result->message);
 			default:
-				throw new \RuntimeException("An unexpected error occurred whilst handling the response");
+				throw new \RuntimeException('An unexpected error occurred whilst handling the response');
 		}
 	}
 
@@ -386,27 +397,26 @@ class OwnpadService {
 		return $candidate;
 	}
 
-	private function getBearerToken() {
-		$oidcUrl = $this->eplHost . "/oidc/token";
-		$data = [
-			"resource" => $this->eplHost . "/oidc/resource",
-			"grant_type" => "client_credentials",
-			"client_id" => $this->eplClientId,
-			"client_secret" => $this->eplClientSecret,
-		];
-		$options = ["http" => ["method" => "POST",
-			"ignore_errors" => true,
-			"header" => "Content-Type:application/x-www-form-urlencoded",
-			"content" => http_build_query($data)
-		]];
-		$context = stream_context_create($options);
-		$result = file_get_contents($oidcUrl, false, $context);
-
-		if ($result === false) {
-			throw new OwnpadException($this->l10n->t('Unable to authenticate to Etherpad API'));
+	private function getBearerToken(): string {
+		try {
+			$response = $this->clientService->newClient()->post($this->eplHost . '/oidc/token', [
+				'timeout' => 30,
+				'nextcloud' => ['allow_local_address' => true],
+				'body' => [
+					'resource' => $this->eplHost . '/oidc/resource',
+					'grant_type' => 'client_credentials',
+					'client_id' => $this->eplClientId,
+					'client_secret' => $this->eplClientSecret,
+				],
+			]);
+			$result = json_decode((string)$response->getBody());
+		} catch (Exception $e) {
+			throw new OwnpadException($this->l10n->t('Unable to authenticate to Etherpad API'), 0, $e);
 		}
 
-		$result = json_decode($result);
+		if (!isset($result->access_token) || !is_string($result->access_token)) {
+			throw new OwnpadException($this->l10n->t('Unable to authenticate to Etherpad API'));
+		}
 
 		return $result->access_token;
 	}
