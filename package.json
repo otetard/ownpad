@@ -35,7 +35,6 @@
     "@nextcloud/router": "^3.0.1",
     "@nextcloud/sharing": "^0.4.0",
     "@nextcloud/vue": "^8.32.0",
-    "jquery": "^3.7.0",
     "lodash": "^4.17.21",
     "vue": "^2.7.16"
   },
