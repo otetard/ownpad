@@ -37,6 +37,10 @@ class ConfigService {
 		$this->appConfig->setValueString(Application::APP_ID, $key, $value);
 	}
 
+	public function deleteKey(string $key): void {
+		$this->appConfig->deleteKey(Application::APP_ID, $key);
+	}
+
 	public function hasKey(string $key): bool {
 		return $this->appConfig->hasKey(Application::APP_ID, $key);
 	}

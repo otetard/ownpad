@@ -35,7 +35,7 @@ class AdminSettings implements ISettings {
 			'etherpadHost' => $this->config->getString('ownpad_etherpad_host'),
 			'etherpadUseApi' => $this->config->getBool('ownpad_etherpad_useapi'),
 			'etherpadPublicEnable' => $this->config->getBool('ownpad_etherpad_public_enable'),
-			'etherpadVersion' => $this->config->getString('ownpad_etherpad_public_enable', '1'),
+			'etherpadVersion' => $this->config->getString('ownpad_etherpad_version', '1'),
 			'etherpadEnableOauth' => $this->config->getBool('ownpad_etherpad_enable_oauth'),
 			'etherpadApiKey' => $this->config->getString('ownpad_etherpad_apikey'),
 			'etherpadClientId' => $this->config->getString('ownpad_etherpad_client_id'),

@@ -121,6 +121,12 @@ import { snakeCase } from 'lodash'
 import { generateUrl } from '@nextcloud/router'
 import axios from '@nextcloud/axios'
 
+// Settings whose config key doesn't match the snake-cased property name
+const CONFIG_KEYS = {
+	etherpadUseApi: 'ownpad_etherpad_useapi',
+	etherpadApiKey: 'ownpad_etherpad_apikey',
+}
+
 export default defineComponent({
 	name: 'OwnpadSettingsForm',
 	components: {
@@ -144,7 +150,7 @@ export default defineComponent({
 		         return target[property]
 		 },
 		 set(target, property, newValue) {
-		     const configName = `ownpad_${snakeCase(property)}`
+		     const configName = CONFIG_KEYS[property] ?? `ownpad_${snakeCase(property)}`
 		     const value = typeof newValue === 'boolean' ? (newValue ? 'yes' : 'no') : (typeof newValue === 'string' ? newValue : JSON.stringify(newValue))
 		     window.OCP.AppConfig.setValue('ownpad', configName, value)
 		     target[property] = newValue
