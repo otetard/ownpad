@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Nextcloud - Ownpad
  *
@@ -26,26 +27,30 @@ use Symfony\Component\Console\Output\ConsoleOutput;
 
 class RegisterMimeType implements IRepairStep {
 
-	private $mimeTypeLoader;
-	private $updateJS;
-
-	public function __construct(UpdateJS $updateJS, IMimeTypeLoader $mimeTypeLoader) {
-		$this->updateJS = $updateJS;
-		$this->mimeTypeLoader = $mimeTypeLoader;
+	public function __construct(
+		private UpdateJS $updateJS,
+		private IMimeTypeLoader $mimeTypeLoader,
+	) {
 	}
 
-	public function getName() {
+	public function getName(): string {
 		return 'Register MIME types for Ownpad.';
 	}
 
-	public function run(IOutput $output) {
+	public function run(IOutput $output): void {
 		$output->info('Registering the MIME types…');
 		$this->registerMimeTypes();
 
 		$output->info('Copy MIME types icons to core/img directory.');
-		$this->copyIcons();
+		$this->copyIcons($output);
 
-		$this->updateJS->run(new StringInput(''), new ConsoleOutput());
+		// The server root (`core/js/mimetypelist.js`) may be read-only,
+		// e.g. on immutable installations: don’t fail the whole upgrade.
+		try {
+			$this->updateJS->run(new StringInput(''), new ConsoleOutput());
+		} catch (\Throwable $e) {
+			$output->warning('Unable to update mimetypelist.js: ' . $e->getMessage() . '. Run `occ maintenance:mimetype:update-js` manually.');
+		}
 	}
 
 	private function registerMimeTypes() {
@@ -85,13 +90,15 @@ class RegisterMimeType implements IRepairStep {
 		file_put_contents($filename, json_encode($obj, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
 	}
 
-	private function copyIcons() {
+	private function copyIcons(IOutput $output): void {
 		$icons = ['pad', 'calc'];
 		foreach ($icons as $icon) {
 			$source = __DIR__ . '/../../img/' . $icon . '.svg';
 			$target = \OC::$SERVERROOT . '/core/img/filetypes/' . $icon . '.svg';
 			if (!file_exists($target) || md5_file($target) !== md5_file($source)) {
-				copy($source, $target);
+				if (!@copy($source, $target)) {
+					$output->warning("Unable to copy the $icon icon to $target.");
+				}
 			}
 		}
 	}

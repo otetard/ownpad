@@ -14,12 +14,19 @@
 
 <script>
 import { generateUrl } from '@nextcloud/router'
+import { getSharingToken, isPublicShare } from '@nextcloud/sharing/public'
 
 export default {
-	name: 'Ownpad',
+	name: 'OwnpadViewer',
 
 	computed: {
 		iframeSrc() {
+			if (isPublicShare()) {
+				return generateUrl('/apps/ownpad/public/{token}?file={file}', {
+					token: getSharingToken(),
+					file: this.filename,
+				})
+			}
 			return generateUrl('/apps/ownpad/?file={file}', { file: this.filename })
 		},
 	},

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Nextcloud - Ownpad
  *
@@ -10,10 +11,6 @@
  */
 
 namespace OCA\Ownpad\Appinfo;
-
-/** @var $this \OC\Route\Router */
-
-$this->create('ownpad_newpad', 'ajax/newpad.php')->actionInclude('ownpad/ajax/newpad.php');
 
 return ['routes' => [
 	['name' => 'display#showPad', 'url' => '/', 'verb' => 'GET'],

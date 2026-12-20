@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Nextcloud - Ownpad
  *
@@ -11,34 +12,25 @@
 
 namespace OCA\Ownpad\Migration;
 
-use OCP\IConfig;
+use OCA\Ownpad\Service\ConfigService;
 use OCP\Migration\IOutput;
 use OCP\Migration\IRepairStep;
 
 class ConfigPublicEnable implements IRepairStep {
-
-	/** @var IConfig */
-	private $config;
-
-	/**
-	 * @param IConfig $config
-	 */
-	public function __construct(IConfig $config) {
-		$this->config = $config;
+	public function __construct(
+		private ConfigService $config,
+	) {
 	}
 
-	public function getName() {
+	public function getName(): string {
 		return '0.6.6 introduces a new checkbox to enable/disable public pads if protected pads are enabled.';
 	}
 
-	public function run(IOutput $output) {
-		$installedVersion = $this->config->getAppValue('ownpad', 'installed_version', '0.0.0');
-		if(version_compare($installedVersion, '0.6.6', '<') and $installedVersion !== '0.0.0') {
-			$appConfig = \OC::$server->getConfig();
-
-			$enabled = ($appConfig->getAppValue('ownpad', 'ownpad_etherpad_public_enable', '') === '') ? 'yes' : 'no';
-			$appConfig->setAppValue('ownpad', 'ownpad_etherpad_public_enable', $enabled);
+	public function run(IOutput $output): void {
+		$installedVersion = $this->config->getString('installed_version', '0.0.0');
+		if (version_compare($installedVersion, '0.6.6', '<') && $installedVersion !== '0.0.0') {
+			$enabled = $this->config->getString('ownpad_etherpad_public_enable') === '';
+			$this->config->setBool('ownpad_etherpad_public_enable', $enabled);
 		}
 	}
-
 }

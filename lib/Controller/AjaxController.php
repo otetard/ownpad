@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Nextcloud - Ownpad
  *
@@ -11,48 +12,42 @@
 
 namespace OCA\Ownpad\Controller;
 
-use \OCP\AppFramework\Controller;
-use \OCP\AppFramework\Http;
-use \OCP\AppFramework\Http\JSONResponse;
-use \OCP\IRequest;
-
+use OCA\Ownpad\Service\ConfigService;
 use OCA\Ownpad\Service\OwnpadException;
 use OCA\Ownpad\Service\OwnpadService;
+use OCP\AppFramework\Controller;
+use OCP\AppFramework\Http;
+use OCP\AppFramework\Http\Attribute\NoAdminRequired;
+use OCP\AppFramework\Http\JSONResponse;
+use OCP\IRequest;
 
 class AjaxController extends Controller {
-
-	/** @var OwnpadService */
-	private $service;
-
-	public function __construct($appName, IRequest $request, OwnpadService $service) {
+	public function __construct(
+		string $appName,
+		IRequest $request,
+		private OwnpadService $service,
+		private ConfigService $config,
+	) {
 		parent::__construct($appName, $request);
-		$this->service = $service;
 	}
 
-	/**
-	 * @NoAdminRequired
-	 */
-	public function getconfig() {
-		$config = [];
+	#[NoAdminRequired]
+	public function getconfig(): JSONResponse {
+		$config = [
+			'ownpad_etherpad_enable' => $this->config->getYesNo('ownpad_etherpad_enable'),
+			'ownpad_etherpad_public_enable' => $this->config->getYesNo('ownpad_etherpad_public_enable'),
+			'ownpad_etherpad_useapi' => $this->config->getYesNo('ownpad_etherpad_useapi'),
+			'ownpad_ethercalc_enable' => $this->config->getYesNo('ownpad_ethercalc_enable'),
+		];
 
-		$appConfig = \OC::$server->getConfig();
-		$config['ownpad_etherpad_enable'] = $appConfig->getAppValue('ownpad', 'ownpad_etherpad_enable', 'no');
-		$config['ownpad_etherpad_public_enable'] = $appConfig->getAppValue('ownpad', 'ownpad_etherpad_public_enable', 'no');
-		$config['ownpad_etherpad_useapi'] = $appConfig->getAppValue('ownpad', 'ownpad_etherpad_useapi', 'no');
-		$config['ownpad_ethercalc_enable'] = $appConfig->getAppValue('ownpad', 'ownpad_ethercalc_enable', 'no');
-
-		return new JSONResponse(["data" => $config]);
+		return new JSONResponse(['data' => $config]);
 	}
 
-	/**
-	 * @NoAdminRequired
-	 */
-	public function newpad($dir, $padname, $type, $protected) {
-		\OC_Util::setupFS();
-
-		$dir = isset($dir) ? '/'.trim($dir, '/\\') : '';
-		$padname = isset($padname) ? trim($padname, '/\\') : '';
-		$type = isset($type) ? trim($type, '/\\') : '';
+	#[NoAdminRequired]
+	public function newpad(string $dir = '', string $padname = '', string $type = '', bool $protected = false): JSONResponse {
+		$dir = '/' . trim($dir, '/\\');
+		$padname = trim($padname, '/\\');
+		$type = trim($type, '/\\');
 
 		try {
 			$data = $this->service->create($dir, $padname, $type, $protected);
@@ -60,7 +55,7 @@ class AjaxController extends Controller {
 				'data' => $data,
 				'status' => 'success',
 			]);
-		} catch(OwnpadException $e) {
+		} catch (OwnpadException $e) {
 			$message = [
 				'data' => ['message' => $e->getMessage()],
 				'status' => 'error',
@@ -70,16 +65,17 @@ class AjaxController extends Controller {
 	}
 
 	/**
-	 * @NoAdminRequired
+	 * Only admins can test the Etherpad credentials (used by the admin
+	 * settings form).
 	 */
-	public function testetherpadtoken() {
+	public function testetherpadtoken(): JSONResponse {
 		try {
 			$this->service->testEtherpadToken();
 			return new JSONResponse([
 				'data' => null,
 				'status' => 'success',
 			]);
-		} catch(OwnpadException $e) {
+		} catch (OwnpadException $e) {
 			$message = [
 				'data' => ['message' => $e->getMessage()],
 				'status' => 'error',

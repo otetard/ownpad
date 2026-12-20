@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Nextcloud - Ownpad
  *
@@ -13,54 +14,28 @@ namespace OCA\Ownpad\Controller;
 
 use OCA\Ownpad\Service\OwnpadException;
 use OCA\Ownpad\Service\OwnpadService;
-
 use OCP\App\IAppManager;
 use OCP\AppFramework\Controller;
+use OCP\AppFramework\Http\Attribute\NoAdminRequired;
+use OCP\AppFramework\Http\Attribute\NoCSRFRequired;
 use OCP\AppFramework\Http\TemplateResponse;
 use OCP\IRequest;
 use OCP\IURLGenerator;
 
 class DisplayController extends Controller {
-
-	/** @var IURLGenerator */
-	private $urlGenerator;
-
-	/** @var IAppManager */
-	private $appManager;
-
-	/** @var OwnpadService */
-	private $ownpadService;
-
-	/**
-	 * @param string $AppName
-	 * @param IRequest $request
-	 * @param IURLGenerator $urlGenerator
-	 */
 	public function __construct(
-		$AppName,
+		string $appName,
 		IRequest $request,
-		IURLGenerator $urlGenerator,
-		IAppManager $appManager,
-		OwnpadService $ownpadService
+		private IURLGenerator $urlGenerator,
+		private IAppManager $appManager,
+		private OwnpadService $ownpadService,
 	) {
-		parent::__construct($AppName, $request);
-		$this->urlGenerator = $urlGenerator;
-		$this->appManager = $appManager;
-		$this->ownpadService = $ownpadService;
+		parent::__construct($appName, $request);
 	}
 
-	/**
-	 * @PublicPage
-	 * @NoCSRFRequired
-	 *
-	 * @return TemplateResponse
-	 */
-	public function showPad($file): TemplateResponse {
-		\OC_Util::setupFS();
-
-		/* Retrieve file content to find pad’s URL */
-		$content = \OC\Files\Filesystem::file_get_contents($file);
-
+	#[NoAdminRequired]
+	#[NoCSRFRequired]
+	public function showPad(string $file = ''): TemplateResponse {
 		$params = [
 			'urlGenerator' => $this->urlGenerator,
 			'ownpad_version' => $this->appManager->getAppVersion('ownpad'),
@@ -68,11 +43,13 @@ class DisplayController extends Controller {
 		];
 
 		try {
+			/* Retrieve file content to find pad’s URL */
+			$content = $this->ownpadService->getUserFileContent($file);
 			$params['url'] = $this->ownpadService->parseOwnpadContent($file, $content);
-			return new TemplateResponse($this->appName, 'viewer', $params, 'blank');
-		} catch(OwnpadException $e) {
-			$params["error"] = $e->getMessage();
-			return new TemplateResponse($this->appName, 'noviewer', $params, 'blank');
+			return new TemplateResponse($this->appName, 'viewer', $params, TemplateResponse::RENDER_AS_BLANK);
+		} catch (OwnpadException $e) {
+			$params['error'] = $e->getMessage();
+			return new TemplateResponse($this->appName, 'noviewer', $params, TemplateResponse::RENDER_AS_BLANK);
 		}
 	}
 }

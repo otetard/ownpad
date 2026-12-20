@@ -20,7 +20,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: "8.1"
+          php-version: "8.3"
           extensions: pdo_sqlite,pdo_mysql,pdo_pgsql,gd,zip
           coverage: none
 
@@ -28,7 +28,7 @@ jobs:
         uses: SMillerDev/nextcloud-actions/setup-nextcloud@main
         with:
           cron: false
-          version: stable31
+          version: stable35
           database-type: sqlite
 
       - name: Prime app build
