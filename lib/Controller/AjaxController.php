@@ -51,12 +51,10 @@ class AjaxController extends Controller {
 	/**
 	 * @NoAdminRequired
 	 */
-	public function newpad($dir, $padname, $type, $protected) {
-		\OC_Util::setupFS();
-
-		$dir = isset($dir) ? '/'.trim($dir, '/\\') : '';
-		$padname = isset($padname) ? trim($padname, '/\\') : '';
-		$type = isset($type) ? trim($type, '/\\') : '';
+	public function newpad(string $dir = '', string $padname = '', string $type = '', bool $protected = false) {
+		$dir = '/' . trim($dir, '/\\');
+		$padname = trim($padname, '/\\');
+		$type = trim($type, '/\\');
 
 		try {
 			$data = $this->service->create($dir, $padname, $type, $protected);

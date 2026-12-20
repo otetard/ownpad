@@ -55,12 +55,7 @@ class DisplayController extends Controller {
 	 *
 	 * @return TemplateResponse
 	 */
-	public function showPad($file): TemplateResponse {
-		\OC_Util::setupFS();
-
-		/* Retrieve file content to find pad’s URL */
-		$content = \OC\Files\Filesystem::file_get_contents($file);
-
+	public function showPad(string $file = ''): TemplateResponse {
 		$params = [
 			'urlGenerator' => $this->urlGenerator,
 			'ownpad_version' => $this->appManager->getAppVersion('ownpad'),
@@ -68,6 +63,8 @@ class DisplayController extends Controller {
 		];
 
 		try {
+			/* Retrieve file content to find pad’s URL */
+			$content = $this->ownpadService->getUserFileContent($file);
 			$params['url'] = $this->ownpadService->parseOwnpadContent($file, $content);
 			return new TemplateResponse($this->appName, 'viewer', $params, 'blank');
 		} catch(OwnpadException $e) {

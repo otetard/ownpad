@@ -13,9 +13,19 @@ namespace OCA\Ownpad\Service;
 
 use Exception;
 
+use OCP\Files\File;
+use OCP\Files\Folder;
+use OCP\Files\GenericFileException;
+use OCP\Files\IFilenameValidator;
+use OCP\Files\InvalidPathException;
+use OCP\Files\IRootFolder;
+use OCP\Files\Node;
+use OCP\Files\NotFoundException;
+use OCP\Files\NotPermittedException;
 use OCP\IL10N;
 use OCP\IUserSession;
 use OCP\L10N\IFactory;
+use OCP\Lock\LockedException;
 use OCP\Security\ISecureRandom;
 
 class OwnpadService {
@@ -41,6 +51,8 @@ class OwnpadService {
 		private IUserSession $userSession,
 		private ISecureRandom $secureRandom,
 		private IL10N $l10n,
+		private IRootFolder $rootFolder,
+		private IFilenameValidator $filenameValidator,
 		IFactory $l10nFactory,
 	) {
 		$this->l10nFiles = $l10nFactory->get('files');
@@ -59,15 +71,58 @@ class OwnpadService {
 		}
 	}
 
-	public function create($dir, $padname, $type, $protected) {
-		// Generate a random pad name
-		$token = $this->secureRandom->generate(random_int(32, 50), ISecureRandom::CHAR_LOWER . ISecureRandom::CHAR_DIGITS);
-
+	/**
+	 * Create a new pad (or calc) file in the given folder of the current user.
+	 *
+	 * @return array{id: int, name: string, path: string, mimetype: string, mtime: int, size: int, permissions: int}
+	 * @throws OwnpadException
+	 */
+	public function create(string $dir, string $padname, string $type, bool $protected): array {
 		$l10n = $this->l10n;
 		$l10n_files = $this->l10nFiles;
 
-		if($type === "ethercalc") {
-			$ext = "calc";
+		if ($type === 'ethercalc') {
+			$ext = 'calc';
+		} elseif ($type === 'etherpad') {
+			$ext = 'pad';
+		} else {
+			throw new OwnpadException($l10n->t('Unsupported file type.'));
+		}
+
+		if ($padname === '' || $padname === '.' || $padname === '..') {
+			throw new OwnpadException($l10n->t('Incorrect padname.'));
+		}
+
+		// Add the extension only if padname doesn’t contain it
+		if (!str_ends_with($padname, ".$ext")) {
+			$filename = "$padname.$ext";
+		} else {
+			$filename = $padname;
+		}
+
+		try {
+			$this->filenameValidator->validateFilename($filename);
+		} catch (InvalidPathException $e) {
+			throw new OwnpadException($e->getMessage());
+		}
+
+		$folder = $this->getUserNode($dir);
+		if (!$folder instanceof Folder) {
+			throw new OwnpadException($l10n_files->t('The target folder has been moved or deleted.'));
+		}
+
+		if (!$folder->isCreatable()) {
+			throw new OwnpadException($l10n->t('You are not allowed to create files in this folder.'));
+		}
+
+		if ($folder->nodeExists($filename)) {
+			throw new OwnpadException($l10n_files->t('The name %1$s is already used in the folder %2$s. Please choose a different name.', [$filename, $dir]));
+		}
+
+		// Generate a random pad name
+		$token = $this->secureRandom->generate(random_int(32, 50), ISecureRandom::CHAR_LOWER . ISecureRandom::CHAR_DIGITS);
+
+		if ($type === 'ethercalc') {
 			$host = $this->config->getEthercalcHost();
 
 			/*
@@ -78,67 +133,83 @@ class OwnpadService {
 			 *   – https://github.com/audreyt/ethercalc/issues/138
 			 *   – https://github.com/otetard/ownpad/issues/26
 			 */
-			$url = sprintf("%s/=%s", rtrim($host, "/"), $token);
-		} elseif($type === "etherpad") {
+			$url = sprintf('%s/=%s', rtrim($host, '/'), $token);
+		} else {
 			$padID = $token;
 
 			if ($this->config->isEtherpadApiEnabled()) {
 				try {
-					if($protected === true) {
+					if ($protected === true) {
 						// Create a protected (group) pad via API
 						$group = $this->etherpadCallApi('createGroup');
-						$groupPad = $this->etherpadCallApi('createGroupPad', ["groupID" => $group->groupID, "padName" => $token]);
+						$groupPad = $this->etherpadCallApi('createGroupPad', ['groupID' => $group->groupID, 'padName' => $token]);
 						$padID = $groupPad->padID;
 					} else {
 						// Create a public pad via API
-						$this->etherpadCallApi("createPad", ["padID" => $token]);
+						$this->etherpadCallApi('createPad', ['padID' => $token]);
 					}
-				} catch(Exception $e) {
+				} catch (Exception $e) {
 					throw new OwnpadException($l10n->t('Unable to communicate with Etherpad API due to the following error: “%s”.', [$e->getMessage()]));
 				}
 			}
 
-			$ext = "pad";
 			$host = $this->config->getEtherpadHost();
-			$url = sprintf("%s/p/%s", rtrim($host, "/"), $padID);
-		}
-
-		if($padname === '' || $padname === '.' || $padname === '..') {
-			throw new OwnpadException($l10n->t('Incorrect padname.'));
-		}
-
-		try {
-			$view = new \OC\Files\View();
-			$view->verifyPath($dir, $padname);
-		} catch(\OCP\Files\InvalidPathException $ex) {
-			throw new OwnpadException($l10n_files->t("Invalid name, '\\', '/', '<', '>', ':', '\"', '|', '?' and '*' are not allowed."));
-		}
-
-		if(!\OC\Files\Filesystem::file_exists($dir . '/')) {
-			throw new OwnpadException($l10n_files->t('The target folder has been moved or deleted.'));
-		}
-
-		// Add the extension only if padname doesn’t contain it
-		if(substr($padname, -strlen(".$ext")) !== ".$ext") {
-			$filename = "$padname.$ext";
-		} else {
-			$filename = $padname;
-		}
-
-		$target = $dir . "/" . $filename;
-
-		if(\OC\Files\Filesystem::file_exists($target)) {
-			throw new OwnpadException($l10n_files->t('The name %1$s is already used in the folder %2$s. Please choose a different name.', [$filename, $dir]));
+			$url = sprintf('%s/p/%s', rtrim($host, '/'), $padID);
 		}
 
 		$content = sprintf("[InternetShortcut]\nURL=%s", $url);
 
-		if(\OC\Files\Filesystem::file_put_contents($target, $content)) {
-			$meta = \OC\Files\Filesystem::getFileInfo($target);
-			return \OCA\Files\Helper::formatFileInfo($meta);
+		try {
+			$file = $folder->newFile($filename, $content);
+		} catch (NotPermittedException|GenericFileException|InvalidPathException|LockedException $e) {
+			throw new OwnpadException($l10n_files->t('Error when creating the file'));
 		}
 
-		throw new OwnpadException($l10n_files->t('Error when creating the file'));
+		return [
+			'id' => $file->getId(),
+			'name' => $file->getName(),
+			'path' => $dir,
+			'mimetype' => $file->getMimetype(),
+			'mtime' => $file->getMTime(),
+			'size' => $file->getSize(),
+			'permissions' => $file->getPermissions(),
+		];
+	}
+
+	/**
+	 * Read a pad (or calc) file from the current user’s files.
+	 *
+	 * @throws OwnpadException
+	 */
+	public function getUserFileContent(string $path): string {
+		$file = $this->getUserNode($path);
+		if (!$file instanceof File) {
+			throw new OwnpadException($this->l10n->t('File not found.'));
+		}
+
+		try {
+			return $file->getContent();
+		} catch (NotPermittedException|GenericFileException|LockedException $e) {
+			throw new OwnpadException($this->l10n->t('Unable to read the file.'));
+		}
+	}
+
+	/**
+	 * @throws OwnpadException
+	 */
+	private function getUserNode(string $path): Node {
+		$user = $this->userSession->getUser();
+		if ($user === null) {
+			throw new OwnpadException($this->l10n->t('You must be logged in.'));
+		}
+
+		try {
+			$userFolder = $this->rootFolder->getUserFolder($user->getUID());
+			$path = trim($path, '/');
+			return $path === '' ? $userFolder : $userFolder->get($path);
+		} catch (NotFoundException|NotPermittedException $e) {
+			throw new OwnpadException($this->l10nFiles->t('The target folder has been moved or deleted.'));
+		}
 	}
 
 	public function parseOwnpadContent($file, $content, bool $publicMode = false) {
