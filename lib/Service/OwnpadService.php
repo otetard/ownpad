@@ -184,7 +184,7 @@ class OwnpadService {
 	 * @throws OwnpadException
 	 */
 	public function getUserFileContent(string $path): string {
-		$file = $this->getUserNode($path);
+		$file = $this->getUserNode($path, $this->l10n->t('File not found.'));
 		if (!$file instanceof File) {
 			throw new OwnpadException($this->l10n->t('File not found.'));
 		}
@@ -199,7 +199,7 @@ class OwnpadService {
 	/**
 	 * @throws OwnpadException
 	 */
-	private function getUserNode(string $path): Node {
+	private function getUserNode(string $path, ?string $notFoundMessage = null): Node {
 		$user = $this->userSession->getUser();
 		if ($user === null) {
 			throw new OwnpadException($this->l10n->t('You must be logged in.'));
@@ -210,7 +210,7 @@ class OwnpadService {
 			$path = trim($path, '/');
 			return $path === '' ? $userFolder : $userFolder->get($path);
 		} catch (NotFoundException|NotPermittedException $e) {
-			throw new OwnpadException($this->l10nFiles->t('The target folder has been moved or deleted.'));
+			throw new OwnpadException($notFoundMessage ?? $this->l10nFiles->t('The target folder has been moved or deleted.'));
 		}
 	}
 
