@@ -2,11 +2,10 @@ OC.L10N.register(
     "ownpad",
     {
     "Share not found" : "Δεν βρέθηκε ο σύνδεσμος κοινής χρήσης",
-    "Unable to communicate with Etherpad API due to the following error: “%s”." : "Αδυναμία επικοινωνίας με το Etherpad API λόγω του εξής σφάλματος: «%s».",
     "Incorrect padname." : "Λανθασμένο όνομα pad.",
-    "Invalid name, '\\', '/', '<', '>', ':', '\"', '|', '?' and '*' are not allowed." : "Μη έγκυρο όνομα, '\\', '/', '<', '>', ':', '\"', '|', '?' και '*' δεν επιτρέπονται.",
     "The target folder has been moved or deleted." : "Ο φάκελος προορισμού έχει μετακινηθεί ή διαγραφεί.",
     "The name %1$s is already used in the folder %2$s. Please choose a different name." : "Το όνομα %1$s χρησιμοποιείται ήδη στον φάκελο %2$s. Παρακαλούμε επιλέξτε ένα διαφορετικό όνομα.",
+    "Unable to communicate with Etherpad API due to the following error: “%s”." : "Αδυναμία επικοινωνίας με το Etherpad API λόγω του εξής σφάλματος: «%s».",
     "Error when creating the file" : "Σφάλμα κατά τη δημιουργία του αρχείου",
     "You are not allowed to open this pad." : "Δεν σας επιτρέπεται να ανοίξετε αυτό το pad.",
     "URL in your Etherpad/Ethercalc document does not match the allowed server" : "Η διεύθυνση URL στο έγγραφο σας Etherpad/Ethercalc δεν ταιριάζει με τον επιτρεπόμενο διακομιστή",

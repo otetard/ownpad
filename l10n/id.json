@@ -1,11 +1,11 @@
 { "translations": {
     "Share not found" : "Pembagian tidak ditemukan",
-    "Unable to communicate with Etherpad API due to the following error: “%s”." : "Tidak dapat berkomunikasi dengan API Etherpad karena kesalahan berikut: “%s”.",
     "Incorrect padname." : "Nama pad tidak benar.",
-    "Invalid name, '\\', '/', '<', '>', ':', '\"', '|', '?' and '*' are not allowed." : "Nama tidak valid, '\\', '/', '<', '>', ':', '\"', '|', '?' dan '*' tidak diizinkan.",
     "The target folder has been moved or deleted." : "Folder tujuan telah dipindahkan atau dihapus.",
     "The name %1$s is already used in the folder %2$s. Please choose a different name." : "Nama %1$s sudah digunakan di folder %2$s. Silakan pilih nama lain.",
+    "Unable to communicate with Etherpad API due to the following error: “%s”." : "Tidak dapat berkomunikasi dengan API Etherpad karena kesalahan berikut: “%s”.",
     "Error when creating the file" : "Kesalahan saat membuat file",
+    "File not found." : "Berkas tidak ditemukan.",
     "You are not allowed to open this pad." : "Anda tidak diizinkan membuka pad ini.",
     "URL in your Etherpad/Ethercalc document does not match the allowed server" : "URL dalam dokumen Etherpad/Ethercalc Anda tidak cocok dengan server yang diizinkan",
     "Invalid authentication credentials" : "Kredensial autentikasi tidak valid",

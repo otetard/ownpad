@@ -1,11 +1,11 @@
 { "translations": {
     "Share not found" : "Delningen hittades inte",
-    "Unable to communicate with Etherpad API due to the following error: “%s”." : "Det gick inte att kommunicera med Etherpad-API:t på grund av följande fel: ”%s”.",
     "Incorrect padname." : "Felaktigt dokumentnamn.",
-    "Invalid name, '\\', '/', '<', '>', ':', '\"', '|', '?' and '*' are not allowed." : "Ogiltigt namn. Tecknen '\\', '/', '<', '>', ':', '\"', '|', '?' och '*' är inte tillåtna.",
     "The target folder has been moved or deleted." : "Målmappen har flyttats eller tagits bort.",
     "The name %1$s is already used in the folder %2$s. Please choose a different name." : "Namnet %1$s används redan i mappen %2$s. Välj ett annat namn.",
+    "Unable to communicate with Etherpad API due to the following error: “%s”." : "Det gick inte att kommunicera med Etherpad-API:t på grund av följande fel: ”%s”.",
     "Error when creating the file" : "Det gick inte att skapa filen.",
+    "File not found." : "Filen hittades inte.",
     "You are not allowed to open this pad." : "Du har inte behörighet att öppna det här dokumentet.",
     "URL in your Etherpad/Ethercalc document does not match the allowed server" : "Webbadressen i ditt Etherpad-/Ethercalc-dokument stämmer inte överens med den tillåtna servern.",
     "Invalid authentication credentials" : "Ogiltiga inloggningsuppgifter.",

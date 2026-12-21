@@ -3,8 +3,8 @@ OC.L10N.register(
     {
     "Share not found" : "Partekatzea ez da aurkitu",
     "Incorrect padname." : "Pad-izen baliogabea.",
-    "Invalid name, '\\', '/', '<', '>', ':', '\"', '|', '?' and '*' are not allowed." : "IZen aliogabea, '\\', '/', '<', '>', ':', '\"', '|', '?' eta '*' ez daude baimenduta.",
     "The target folder has been moved or deleted." : "Jatorrizko karpeta mugitu edo ezabatu da.",
+    "File not found." : "Ez da fitxategirik aurkitu.",
     "Ownpad" : "Ownpad",
     "Enable Etherpad" : "Gaitu Etherpad",
     "Etherpad Host" : "Etherpad ostalaria",

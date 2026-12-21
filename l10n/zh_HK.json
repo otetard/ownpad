@@ -1,11 +1,11 @@
 { "translations": {
     "Share not found" : "找不到分享",
-    "Unable to communicate with Etherpad API due to the following error: “%s”." : "由於以下錯誤，無法與 Etherpad API 通信：“%s”。",
     "Incorrect padname." : "pad 名稱不正確。",
-    "Invalid name, '\\', '/', '<', '>', ':', '\"', '|', '?' and '*' are not allowed." : "無效的名稱，'\\', '/', '<', '>', ':', '\"', '|', '?' 和 '*' 不被允许使用。",
     "The target folder has been moved or deleted." : "目標資料夾已經被搬移或刪除",
     "The name %1$s is already used in the folder %2$s. Please choose a different name." : "此名稱「%1$s」在這資料夾「%2$s」已經被使用。請選擇其他名稱。",
+    "Unable to communicate with Etherpad API due to the following error: “%s”." : "由於以下錯誤，無法與 Etherpad API 通信：“%s”。",
     "Error when creating the file" : "建立檔案發生錯誤",
+    "File not found." : "未找到文件",
     "You are not allowed to open this pad." : "您無權公開此 pad。",
     "URL in your Etherpad/Ethercalc document does not match the allowed server" : "Etherpad/Ethercalc 文件中的 URL 與允許的伺服器不匹配",
     "Invalid authentication credentials" : "無效的身份驗證憑證",

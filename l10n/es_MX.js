@@ -2,10 +2,9 @@ OC.L10N.register(
     "ownpad",
     {
     "Share not found" : "No se encontró el elemento compartido",
-    "Unable to communicate with Etherpad API due to the following error: “%s”." : "No fue posible comunicarse con el API de Etherpad debido al siguiente error \"%s\".",
-    "Invalid name, '\\', '/', '<', '>', ':', '\"', '|', '?' and '*' are not allowed." : "Nombre inválido, los caracteres \"\\\", \"/\", \"<\", \">\", \":\", \"\", \"|\" \"?\" y \"*\" no están permitidos ",
     "The target folder has been moved or deleted." : "La carpeta destino fue movida o borrada.",
     "The name %1$s is already used in the folder %2$s. Please choose a different name." : "El nombre %1$s ya está en uso en la carpeta %2$s. Por favor, escoja un nombre diferente.",
+    "Unable to communicate with Etherpad API due to the following error: “%s”." : "No fue posible comunicarse con el API de Etherpad debido al siguiente error \"%s\".",
     "Error when creating the file" : "Error al crear el archivo",
     "URL in your Etherpad/Ethercalc document does not match the allowed server" : "La URL en su documento de Etherpad/Ethercalc no coincide con el servidor autorizado",
     "Invalid authentication credentials" : "Credenciales de autenticación no válidas",

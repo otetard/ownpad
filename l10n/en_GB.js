@@ -2,11 +2,10 @@ OC.L10N.register(
     "ownpad",
     {
     "Share not found" : "Share not found",
-    "Unable to communicate with Etherpad API due to the following error: “%s”." : "Unable to communicate with Etherpad API due to the following error: “%s”.",
     "Incorrect padname." : "Incorrect padname.",
-    "Invalid name, '\\', '/', '<', '>', ':', '\"', '|', '?' and '*' are not allowed." : "Invalid name: '\\', '/', '<', '>', ':', '\"', '|', '?' and '*' are not allowed.",
     "The target folder has been moved or deleted." : "The target folder has been moved or deleted.",
     "The name %1$s is already used in the folder %2$s. Please choose a different name." : "The name %1$s is already used in the folder %2$s. Please choose a different name.",
+    "Unable to communicate with Etherpad API due to the following error: “%s”." : "Unable to communicate with Etherpad API due to the following error: “%s”.",
     "Error when creating the file" : "Error when creating the file",
     "You are not allowed to open this pad." : "You are not allowed to open this pad.",
     "URL in your Etherpad/Ethercalc document does not match the allowed server" : "URL in your Etherpad/Ethercalc document does not match the allowed server",

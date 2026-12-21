@@ -1,11 +1,11 @@
 { "translations": {
     "Share not found" : "Recurso compartido no encontrado",
-    "Unable to communicate with Etherpad API due to the following error: “%s”." : "No fue posible comunicarse con el API de Etherpad debido al siguiente error \"%s\".",
     "Incorrect padname." : "Nombre de pad incorrecto.",
-    "Invalid name, '\\', '/', '<', '>', ':', '\"', '|', '?' and '*' are not allowed." : "Nombre inválido. Los caracteres \"\\\", \"/\", \"<\", \">\", \":\", \"\", \"|\" \"?\" y \"*\", no están permitidos ",
     "The target folder has been moved or deleted." : "La carpeta de destino fue movida o eliminada.",
     "The name %1$s is already used in the folder %2$s. Please choose a different name." : "El nombre %1$s ya está en uso en la carpeta %2$s. Por favor, escoja un nombre diferente.",
+    "Unable to communicate with Etherpad API due to the following error: “%s”." : "No fue posible comunicarse con el API de Etherpad debido al siguiente error \"%s\".",
     "Error when creating the file" : "Error al crear el archivo",
+    "File not found." : "Archivo no encontrado.",
     "You are not allowed to open this pad." : "No tiene permitido abrir este pad.",
     "URL in your Etherpad/Ethercalc document does not match the allowed server" : "El URL en su documento de Etherpad/Ethercalc no coincide con el servidor autorizado",
     "Invalid authentication credentials" : "Credenciales de autenticación invalidas",

@@ -2,11 +2,11 @@ OC.L10N.register(
     "ownpad",
     {
     "Share not found" : "A megosztás nem található",
-    "Unable to communicate with Etherpad API due to the following error: “%s”." : "A következő hiba miatt nem lehetséges az Etherpad API-val kommunikálni: “%s”.",
     "Incorrect padname." : "Hibás padnév.",
-    "Invalid name, '\\', '/', '<', '>', ':', '\"', '|', '?' and '*' are not allowed." : "Érvénytelen elnevezés. Ezek a karakterek nem használhatók: '\\', '/', '<', '>', ':', '\"', '|', '?' és '*'",
     "The target folder has been moved or deleted." : "A célmappa törlődött, vagy áthelyezésre került.",
+    "Unable to communicate with Etherpad API due to the following error: “%s”." : "A következő hiba miatt nem lehetséges az Etherpad API-val kommunikálni: “%s”.",
     "Error when creating the file" : "Hiba a fájl létrehozása közben",
+    "File not found." : "A fájl nem található.",
     "You are not allowed to open this pad." : "Nincs engedélye a pad megnyitására",
     "URL in your Etherpad/Ethercalc document does not match the allowed server" : "Az Etherpad/Ethercalc dokumentumban található URL nem egyezik az engedélyezett szerverrel",
     "Ownpad" : "Ownpad",
