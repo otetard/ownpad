@@ -5,6 +5,7 @@
     "The name %1$s is already used in the folder %2$s. Please choose a different name." : "Název %1$s je už použitý ve složce %2$s. Zvolte jiný název.",
     "Unable to communicate with Etherpad API due to the following error: “%s”." : "Nedaří se komunikovat s Etherpad API kvůli následující chybě: „%s“.",
     "Error when creating the file" : "Chyba při vytváření souboru",
+    "File not found." : "Soubor nenalezen.",
     "You are not allowed to open this pad." : "Nemáte oprávnění k otevření tohoto bloku.",
     "URL in your Etherpad/Ethercalc document does not match the allowed server" : "URL ve vašem Etherpad/Ethercalc dokumentu se neshoduje s umožněným serverem",
     "Invalid authentication credentials" : "Neplatné přihlašovací údaje ověřování",
