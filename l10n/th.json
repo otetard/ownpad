@@ -12,7 +12,7 @@
     "You must be logged in." : "คุณต้องเข้าสู่ระบบ",
     "You are not allowed to open this pad." : "คุณไม่ได้รับอนุญาตให้เปิด pad นี้",
     "URL in your Etherpad/Ethercalc document does not match the allowed server" : "URL ในเอกสาร Etherpad/Ethercalc ของคุณไม่ตรงกับเซิร์ฟเวอร์ที่อนุญาต",
-    "Invalid authentication credentials" : "ข้อมูลรับรองการยืนยันตัวตนไม่ถูกต้อง",
+    "Invalid authentication credentials" : "ข้อมูลประจำตัวการยืนยันตัวตนไม่ถูกต้อง",
     "Unable to authenticate to Etherpad API" : "ยืนยันตัวตนกับ Etherpad API ไม่ได้",
     "Ownpad" : "Ownpad",
     "Create and open Etherpad and Ethercalc documents." : "สร้างและเปิดเอกสาร Etherpad และ Ethercalc",

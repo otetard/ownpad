@@ -40,7 +40,7 @@ OC.L10N.register(
     "Etherpad cookie domain" : "Cookie-domän för Etherpad",
     "Enable Ethercalc" : "Aktivera Ethercalc",
     "Ethercalc Host" : "Ethercalc-värd",
-    "Created new Etherpad document “{name}”" : "Skapade det nya Etherpad-dokumentet ”{name}”",
+    "Created new Etherpad document “{name}”" : "Det nya Etherpad-dokumentet ”{name}” har skapats",
     "Error: {error}" : "Fel: {error}",
     "Pad" : "Dokument",
     "New pad.pad" : "Nytt dokument.pad",
